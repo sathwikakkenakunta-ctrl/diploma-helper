@@ -1,7 +1,15 @@
 {
   "source": "https://www.sbtet.telangana.gov.in/api/api/AdminService/getCircularsActive",
-  "fetchedAt": "2026-12-08T01:18:55.256Z",
+  "fetchedAt": "2026-12-08T12:07:53.809Z",
   "items": [
+    {
+      "id": "2082",
+      "title": "RVCA - CCIC - Certificate Courses in Computers / Crafts / Other Technical Courses - Regular & Supplementary Examinations, AUGUST - 2026",
+      "date": "2026-12-08T00:00:00",
+      "url": "https://www.sbtet.telangana.gov.in/downloads/Circular/CCIC RVCA  Notification August  - 2026 signed.pdf",
+      "type": "Post-Examination",
+      "timestamp": "2026-12-08T13:49:59.387"
+    },
     {
       "id": "2081",
       "title": "RV and CA - Board Diploma MID-I Examination for C26-I YEAR Sept 2026",
