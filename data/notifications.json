@@ -1,7 +1,23 @@
 {
   "source": "https://www.sbtet.telangana.gov.in/api/api/AdminService/getCircularsActive",
-  "fetchedAt": "2026-12-11T04:35:20.093Z",
+  "fetchedAt": "2026-12-11T21:27:02.660Z",
   "items": [
+    {
+      "id": "2084",
+      "title": "TWSH JAN-2027 Examination Extension of Examination Fee Date with out fine till 15-12-2026",
+      "date": "2026-12-11T00:00:00",
+      "url": "https://sbtet.telangana.gov.in/downloads/Circular/TWSH Jan 2027 Extension.PDF",
+      "type": "Pre-Examination",
+      "timestamp": "2026-12-11T21:03:43.57"
+    },
+    {
+      "id": "2083",
+      "title": "BNPL Letter for DIPLOMA BOARD SUPPLYMENTARY Exams, DEC - 2026",
+      "date": "2026-12-11T00:00:00",
+      "url": "https://www.sbtet.telangana.gov.in/downloads/Circular/BNPL RO letter dated 07-12-2026 (SBTET) DEC 2026 SUPPLY1.pdf",
+      "type": "Post-Examination",
+      "timestamp": "2026-12-11T16:13:09.32"
+    },
     {
       "id": "2082",
       "title": "RVCA - CCIC - Certificate Courses in Computers / Crafts / Other Technical Courses - Regular & Supplementary Examinations, AUGUST - 2026",
