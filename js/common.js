@@ -12,7 +12,6 @@ window.DiplomaLearn = (() => {
         {id: 'model-papers', label: 'Model Papers', href: 'model-papers.html', icon: 'fa-solid fa-pen-ruler'},
         {id: 'guess-papers', label: 'Guess Papers', href: 'guess-papers.html', icon: 'fa-solid fa-book-open'},
         {id: 'study-planner', label: 'Study Planner', href: 'study-planner.html', icon: 'fa-solid fa-list-check'},
-        {id: 'attendance', label: 'Attendance', href: 'attendance.html', icon: 'fa-solid fa-calendar-check'},
     ];
 
     function escapeHtml(value) {
@@ -40,7 +39,6 @@ window.DiplomaLearn = (() => {
                     </a>
                     <div class="nav-links" aria-label="Primary navigation">
                         ${NAV_PAGES.map(p => `<a href="${p.href}" class="${p.id === activePage ? 'active' : ''}">${p.label}</a>`).join('')}
-                        <a href="attendance.html" class="${activePage === 'attendance' ? 'active' : ''}">Attendance</a>
                     </div>
                     <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Toggle menu" aria-expanded="false">
                         <i class="fa-solid fa-bars"></i>
