@@ -5,10 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>DiplomaLearn | SBTET Diploma Student Resources</title>
     <meta name="description" content="DiplomaLearn helps Telangana diploma students find SBTET previous year question papers, curricula, exam timetables, model papers, guess papers and official notifications in one place.">
-    <meta name="theme-color" content="#4f46e5">
+    <meta name="theme-color" content="#faf8f5">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="style.css">
 </head>
@@ -16,100 +16,94 @@
     <header class="site-nav" id="site-nav"></header>
     <nav class="mobile-menu" id="mobile-menu" aria-label="More pages"></nav>
 
-    <main class="container">
+    <main class="container home-main">
         <section class="home-hero">
-            <div class="home-hero-card">
-                <div class="home-hero-content">
-                    <span class="hero-tag"><i class="fa-solid fa-graduation-cap"></i> Telangana SBTET Hub</span>
-                    <h1>SBTET diploma resources, made for mobile.</h1>
-                    <p>Question papers, official curricula, JAN-2027 mid exam timetables, and SBTET notifications — fast, clean, and all in one place.</p>
-                    <div class="hero-actions">
-                        <a class="btn-primary" href="timetables.html"><i class="fa-solid fa-calendar-days"></i> Jan 2027 Timetables</a>
-                        <a class="btn-ghost" href="papers.html"><i class="fa-regular fa-file-lines"></i> Question Papers</a>
-                    </div>
-                </div>
+            <p class="hero-kicker">Telangana SBTET Hub</p>
+            <h1>Study smarter for<br>your diploma.</h1>
+            <div class="hero-pills">
+                <a class="hero-pill active" href="timetables.html"><i class="fa-regular fa-calendar"></i> Jan 2027 Timetable</a>
+                <a class="hero-pill" href="papers.html"><i class="fa-regular fa-file-lines"></i> Papers</a>
+                <a class="hero-pill" href="curriculum.html"><i class="fa-solid fa-compass-drafting"></i> Syllabus</a>
+                <a class="hero-pill" href="notifications.html"><i class="fa-regular fa-bell"></i> Notices</a>
             </div>
         </section>
 
         <section class="resources-section" id="resources">
             <div class="section-heading">
-                <div>
-                    <div class="eyebrow">Explore the collection</div>
-                    <h2>Pick your path.</h2>
-                </div>
-                <p>Six focused tools for your diploma journey.</p>
+                <h2>Explore resources</h2>
+                <p>6 tools</p>
             </div>
             <div class="resource-grid">
-                <a class="resource-card card-purple" href="papers.html">
+                <a class="resource-card pastel-blush" href="papers.html">
                     <div class="card-top">
-                        <span class="card-number">01</span>
-                        <span class="card-status card-status-live">Live</span>
+                        <span class="card-cat">
+                            <span class="card-cat-icon"><i class="fa-regular fa-file-lines"></i></span>
+                            <span class="card-cat-text">Papers</span>
+                        </span>
+                        <span class="card-pill">Live</span>
                     </div>
-                    <div>
-                        <div class="card-label">Previous Year Question Papers</div>
-                        <div class="card-sub">Search by branch &amp; year</div>
-                    </div>
-                    <i class="fa-regular fa-file-lines card-icon"></i>
+                    <div class="card-title">Previous Year Question Papers</div>
+                    <div class="card-meta">By branch &amp; year</div>
                 </a>
 
-                <a class="resource-card card-teal" href="curriculum.html">
+                <a class="resource-card pastel-peach" href="curriculum.html">
                     <div class="card-top">
-                        <span class="card-number">02</span>
-                        <span class="card-status card-status-live">Live</span>
+                        <span class="card-cat">
+                            <span class="card-cat-icon"><i class="fa-solid fa-compass-drafting"></i></span>
+                            <span class="card-cat-text">Syllabus</span>
+                        </span>
+                        <span class="card-pill">Live</span>
                     </div>
-                    <div>
-                        <div class="card-label">Curriculums</div>
-                        <div class="card-sub">C-18, C-21, C-24, C-26 &amp; ER2020</div>
-                    </div>
-                    <i class="fa-solid fa-compass-drafting card-icon"></i>
+                    <div class="card-title">Curriculums</div>
+                    <div class="card-meta">C-18 to C-26</div>
                 </a>
 
-                <a class="resource-card card-violet" href="timetables.html">
+                <a class="resource-card pastel-lavender" href="timetables.html">
                     <div class="card-top">
-                        <span class="card-number">03</span>
-                        <span class="card-status card-status-live">Jan 2027</span>
+                        <span class="card-cat">
+                            <span class="card-cat-icon"><i class="fa-regular fa-calendar-days"></i></span>
+                            <span class="card-cat-text">Exams</span>
+                        </span>
+                        <span class="card-pill"><i class="fa-solid fa-star"></i> Jan 27</span>
                     </div>
-                    <div>
-                        <div class="card-label">Exam Timetables</div>
-                        <div class="card-sub">C-26 Mid-II, AME &amp; C-24 Mid-I</div>
-                    </div>
-                    <i class="fa-solid fa-calendar-days card-icon"></i>
+                    <div class="card-title">Exam Timetables</div>
+                    <div class="card-meta">Mid-I &amp; Mid-II</div>
                 </a>
 
-                <a class="resource-card card-coral" href="study-planner.html">
+                <a class="resource-card pastel-mint" href="study-planner.html">
                     <div class="card-top">
-                        <span class="card-number">04</span>
-                        <span class="card-status">Soon</span>
+                        <span class="card-cat">
+                            <span class="card-cat-icon"><i class="fa-solid fa-list-check"></i></span>
+                            <span class="card-cat-text">Planner</span>
+                        </span>
+                        <span class="card-pill">Soon</span>
                     </div>
-                    <div>
-                        <div class="card-label">Study Planner</div>
-                        <div class="card-sub">Plan your prep</div>
-                    </div>
-                    <i class="fa-solid fa-list-check card-icon"></i>
+                    <div class="card-title">Study Planner</div>
+                    <div class="card-meta">Daily goals</div>
                 </a>
 
-                <a class="resource-card card-orange" href="model-papers.html">
+                <a class="resource-card pastel-sky" href="model-papers.html">
                     <div class="card-top">
-                        <span class="card-number">05</span>
-                        <span class="card-status">Soon</span>
+                        <span class="card-cat">
+                            <span class="card-cat-icon"><i class="fa-solid fa-pen-ruler"></i></span>
+                            <span class="card-cat-text">Practice</span>
+                        </span>
+                        <span class="card-pill">Soon</span>
                     </div>
-                    <div>
-                        <div class="card-label">Model Papers</div>
-                        <div class="card-sub">Practice exams</div>
-                    </div>
-                    <i class="fa-solid fa-pen-ruler card-icon"></i>
+                    <div class="card-title">Model Papers</div>
+                    <div class="card-meta">Sample exams</div>
                 </a>
 
-                <a class="resource-card card-pink" href="guess-papers.html">
+                <a class="resource-card pastel-butter" href="guess-papers.html">
                     <div class="card-top">
-                        <span class="card-number">06</span>
-                        <span class="card-status">Soon</span>
+                        <span class="card-cat">
+                            <span class="card-cat-icon"><i class="fa-solid fa-book-open"></i></span>
+                            <span class="card-cat-text">Important</span>
+                        </span>
+                        <span class="card-pill">Soon</span>
                     </div>
-                    <div>
-                        <div class="card-label">Guess Papers and Important Question papers</div>
-                        <div class="card-sub">High-priority questions</div>
-                    </div>
-                    <i class="fa-solid fa-book-open card-icon"></i>
+                    <div class="card-title">Guess Papers and Important Question papers</div>
+                    <div class="card-meta">Priority questions</div>
                 </a>
             </div>
         </section>
@@ -120,7 +114,7 @@
                     <span class="notif-toggle-icon"><i class="fa-regular fa-bell"></i></span>
                     <span class="notif-toggle-text">
                         <strong>Latest notifications</strong>
-                        <small id="home-notifications-status" role="status">Tap to view official SBTET updates</small>
+                        <small id="home-notifications-status" role="status">Tap to view SBTET updates</small>
                     </span>
                 </span>
                 <span class="notif-toggle-right">
