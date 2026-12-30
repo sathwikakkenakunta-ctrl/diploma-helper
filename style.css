@@ -228,7 +228,7 @@ img {
 
 @media (max-width: 768px) {
     body {
-        padding-bottom: calc(var(--bottom-nav-height) + env(safe-area-inset-bottom, 0px) + 12px);
+        padding-bottom: calc(var(--bottom-nav-height) + env(safe-area-inset-bottom, 0px) + 22px);
     }
 
     .nav-links {
@@ -241,19 +241,22 @@ img {
 
     .bottom-nav {
         position: fixed;
-        left: 0;
-        right: 0;
-        bottom: 0;
+        left: 16px;
+        right: 16px;
+        bottom: calc(10px + env(safe-area-inset-bottom, 0px));
         z-index: 50;
         display: grid;
         grid-template-columns: repeat(5, minmax(0, 1fr));
         align-items: center;
-        height: calc(var(--bottom-nav-height) + env(safe-area-inset-bottom, 0px));
-        padding: 4px 6px env(safe-area-inset-bottom, 0px);
-        background: rgba(250, 248, 245, 0.96);
-        backdrop-filter: blur(18px);
-        -webkit-backdrop-filter: blur(18px);
-        border-top: 1px solid var(--line-strong);
+        gap: 2px;
+        height: var(--bottom-nav-height);
+        padding: 5px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.94);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid var(--line);
+        box-shadow: var(--shadow-float);
     }
 
     .bottom-nav-item {
@@ -275,9 +278,9 @@ img {
     }
 
     .bottom-nav-item.active {
-        background: var(--surface-warm);
-        color: var(--ink);
-        font-weight: 700;
+        background: var(--ink);
+        color: #fff;
+        font-weight: 600;
     }
 }
 
@@ -1625,5 +1628,166 @@ button.step-pill.done {
         flex-direction: column;
         text-align: center;
         padding: 0 18px;
+    }
+}
+
+/* ==================== LIVE INFINITY GLOW AROUND CARDS ==================== */
+@property --glow-angle {
+    syntax: '<angle>';
+    initial-value: 0deg;
+    inherits: false;
+}
+
+@keyframes card-glow-spin {
+    to { --glow-angle: 360deg; }
+}
+
+@keyframes card-glow-breathe {
+    0%, 100% {
+        box-shadow: 0 2px 10px -2px var(--glow-shadow, rgba(23, 22, 26, 0.08)),
+                    0 0 0 1px rgba(255, 255, 255, 0.55) inset;
+    }
+    50% {
+        box-shadow: 0 6px 22px -2px var(--glow-shadow-strong, rgba(23, 22, 26, 0.16)),
+                    0 0 14px -4px var(--glow-shadow, rgba(23, 22, 26, 0.1)),
+                    0 0 0 1px rgba(255, 255, 255, 0.75) inset;
+    }
+}
+
+.resource-card,
+.tt-option-card {
+    position: relative;
+    isolation: isolate;
+    animation: card-glow-breathe 3.8s ease-in-out infinite;
+}
+
+.resource-card::before,
+.tt-option-card::before {
+    content: '';
+    position: absolute;
+    inset: -1.5px;
+    border-radius: calc(var(--radius-lg) + 1.5px);
+    padding: 2px;
+    background: conic-gradient(
+        from var(--glow-angle),
+        transparent 0deg,
+        transparent 110deg,
+        var(--glow-a, #a78bfa) 170deg,
+        var(--glow-b, #f472b6) 210deg,
+        #ffffff 225deg,
+        var(--glow-a, #a78bfa) 245deg,
+        transparent 300deg,
+        transparent 360deg
+    );
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask-composite: exclude;
+    pointer-events: none;
+    z-index: 2;
+    animation: card-glow-spin 4.2s linear infinite;
+}
+
+/* Soft blur aura behind each card */
+.resource-card::after,
+.tt-option-card::after {
+    content: '';
+    position: absolute;
+    inset: 2px;
+    border-radius: var(--radius-lg);
+    background: conic-gradient(
+        from var(--glow-angle),
+        transparent 0deg,
+        var(--glow-a, #a78bfa) 160deg,
+        var(--glow-b, #f472b6) 220deg,
+        transparent 310deg
+    );
+    filter: blur(12px);
+    opacity: 0.42;
+    z-index: -1;
+    pointer-events: none;
+    animation: card-glow-spin 4.2s linear infinite;
+}
+
+/* Card-specific matching glow palettes */
+.pastel-blush {
+    --glow-a: #f472b6;
+    --glow-b: #fb7185;
+    --glow-shadow: rgba(244, 114, 182, 0.28);
+    --glow-shadow-strong: rgba(251, 113, 133, 0.42);
+}
+
+.pastel-peach,
+.tt-option-card.opt-purple {
+    --glow-a: #fb923c;
+    --glow-b: #f59e0b;
+    --glow-shadow: rgba(251, 146, 60, 0.28);
+    --glow-shadow-strong: rgba(245, 158, 11, 0.42);
+}
+
+.pastel-lavender,
+.tt-option-card.opt-indigo {
+    --glow-a: #818cf8;
+    --glow-b: #a855f7;
+    --glow-shadow: rgba(129, 140, 248, 0.3);
+    --glow-shadow-strong: rgba(168, 85, 247, 0.42);
+}
+
+.pastel-mint,
+.tt-option-card.opt-teal {
+    --glow-a: #14b8a6;
+    --glow-b: #34d399;
+    --glow-shadow: rgba(20, 184, 166, 0.28);
+    --glow-shadow-strong: rgba(52, 211, 153, 0.42);
+}
+
+.pastel-sky,
+.tt-option-card.opt-blue {
+    --glow-a: #38bdf8;
+    --glow-b: #60a5fa;
+    --glow-shadow: rgba(56, 189, 248, 0.3);
+    --glow-shadow-strong: rgba(96, 165, 250, 0.42);
+}
+
+.pastel-butter {
+    --glow-a: #eab308;
+    --glow-b: #fbbf24;
+    --glow-shadow: rgba(234, 179, 8, 0.28);
+    --glow-shadow-strong: rgba(251, 191, 36, 0.42);
+}
+
+/* Staggered loop offsets so cards shimmer organically */
+.resource-grid > :nth-child(2)::before, .resource-grid > :nth-child(2)::after { animation-delay: -0.7s; }
+.resource-grid > :nth-child(3)::before, .resource-grid > :nth-child(3)::after { animation-delay: -1.4s; }
+.resource-grid > :nth-child(4)::before, .resource-grid > :nth-child(4)::after { animation-delay: -2.1s; }
+.resource-grid > :nth-child(5)::before, .resource-grid > :nth-child(5)::after { animation-delay: -2.8s; }
+.resource-grid > :nth-child(6)::before, .resource-grid > :nth-child(6)::after { animation-delay: -3.5s; }
+
+.tt-option-grid > :nth-child(2)::before, .tt-option-grid > :nth-child(2)::after { animation-delay: -1s; }
+.tt-option-grid > :nth-child(3)::before, .tt-option-grid > :nth-child(3)::after { animation-delay: -2s; }
+.tt-option-grid > :nth-child(4)::before, .tt-option-grid > :nth-child(4)::after { animation-delay: -3s; }
+
+@media (max-width: 768px) {
+    .resource-card::before,
+    .tt-option-card::before {
+        border-radius: 18.5px;
+    }
+
+    .resource-card::after,
+    .tt-option-card::after {
+        border-radius: 17px;
+        filter: blur(10px);
+        opacity: 0.36;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .resource-card,
+    .tt-option-card,
+    .resource-card::before,
+    .resource-card::after,
+    .tt-option-card::before,
+    .tt-option-card::after {
+        animation: none;
     }
 }
