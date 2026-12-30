@@ -5,7 +5,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const mobileMenu = document.getElementById('mobile-menu');
     const originalHome = app.innerHTML;
     const names = {'model-papers':'Model Papers','study-notes':'Guess Papers and Important Question papers','important-questions':'Important Questions','exam-oriented-segments':'Exam-oriented Segments','results':'Results','exam-timetables':'Exam Timetables','study-planner':'Study Planner'};
-    const curriculumCache = {records: null, promise: null};
+    const curriculumCache = {records: null, promise: null, fresh: false};
+    const curriculumState = {view: 'regulations', regulation: null, branch: null};
     const paperCache = {records: null, promise: null};
     const notificationState = {items: [], request: null};
     let notificationRefreshTimer = null;
@@ -195,59 +196,110 @@ document.addEventListener('DOMContentLoaded', () => {
         document.getElementById('paper-search-input')?.addEventListener('input',repaint);document.getElementById('paper-sort')?.addEventListener('change',repaint);
     }
     function renderPaperCard(record){const url=String(record.url||'').trim();const download=/\.(pdf|zip|docx?|pptx?|xlsx?)(?:[?#]|$)/i.test(url);return `<article class="paper-record"><div class="paper-record-icon"><i class="fa-regular fa-file-pdf"></i></div><div class="paper-record-main"><h4>${escapeHtml(record.subject||record.title||'Question paper')}</h4><div class="paper-meta">${record.subject_code?`<span>${escapeHtml(record.subject_code)}</span>`:''}${record.year?`<span>${escapeHtml(record.year)}</span>`:''}${record.semester&&normalizeValue(record.semester)!=='unknown'?`<span>Semester ${escapeHtml(record.semester)}</span>`:''}${record.paper_type?`<span>${escapeHtml(record.paper_type)}</span>`:''}${record.exam_date||record.date?`<span>${escapeHtml(record.exam_date||record.date)}</span>`:''}</div></div><div class="paper-actions"><a class="document-action" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">View / Open <i class="fa-solid fa-arrow-up-right-from-square"></i></a>${download?`<a class="download-action" href="${escapeHtml(url)}" download target="_blank" rel="noopener noreferrer" aria-label="Download ${escapeHtml(record.subject||'paper')}"><i class="fa-solid fa-download"></i></a>`:''}</div></article>`;}
+    function loadStoredCurriculum(){
+        if(curriculumCache.records)return curriculumCache.records;
+        try{
+            const stored=JSON.parse(localStorage.getItem('paperdesk-curriculum')||'null');
+            if(Array.isArray(stored)){curriculumCache.records=stored;return stored;}
+        }catch(error){console.warn('[Curriculum] Stored data could not be read',error);}
+        return [];
+    }
+    function curriculumSignature(records){
+        return (records||[]).map(r=>`${r.id??''}|${r.regulation??''}|${r.branch??''}|${r.title??''}|${r.file_url??''}`).join(';;');
+    }
     function getCurriculumRecords(){
-        if(curriculumCache.records)return Promise.resolve(curriculumCache.records);
+        if(curriculumCache.fresh&&curriculumCache.records)return Promise.resolve(curriculumCache.records);
         if(curriculumCache.promise)return curriculumCache.promise;
         const config=curriculumConfig();
         if(!config.url||!config.key)return Promise.reject(new Error('Supabase is not configured. Add the project URL and publishable key to supabase-config.js.'));
         if(!window.supabase?.createClient)return Promise.reject(new Error('The Supabase client could not be loaded. Check the network connection and reload.'));
-        const client=window.supabase.createClient(config.url,config.key);
-        curriculumCache.promise=client.from('curriculum').select('id,regulation,branch,title,file_url,created_at').order('created_at',{ascending:false}).then(({data,error,status})=>{
+        const client=curriculumCache.client||(curriculumCache.client=window.supabase.createClient(config.url,config.key));
+        const queryPromise=client.from('curriculum').select('id,regulation,branch,title,file_url,created_at').order('created_at',{ascending:false});
+        const timeoutPromise=new Promise((_,reject)=>setTimeout(()=>reject(new Error('Curriculum request timed out.')),10000));
+        curriculumCache.promise=Promise.race([queryPromise,timeoutPromise]).then(({data,error,status})=>{
             if(error){console.error('[Curriculum] Supabase query failed', {status,code:error.code,message:error.message,details:error.details,hint:error.hint});throw new Error(error.code==='42501'||status===401||status===403?'Supabase denied access to curriculum records. Check the public SELECT policy for the anon role.':error.message||'The curriculum query failed.');}
             if(!data?.length)console.warn('[Curriculum] Supabase returned 0 visible rows. Check the project URL, table contents, and RLS policy for anon SELECT access.');
             curriculumCache.records=data||[];
+            curriculumCache.fresh=true;
+            try{localStorage.setItem('paperdesk-curriculum',JSON.stringify(curriculumCache.records));}catch{}
             return curriculumCache.records;
         }).finally(()=>{curriculumCache.promise=null});
         return curriculumCache.promise;
     }
+    function renderCurrentCurriculumView(records){
+        if(window.location.hash!=='#curriculum'||!document.getElementById('curriculum-content'))return;
+        if(curriculumState.view==='documents'&&curriculumState.regulation&&curriculumState.branch){
+            renderDocumentsForBranch(records,curriculumState.regulation,curriculumState.branch);
+        }else if(curriculumState.view==='branches'&&curriculumState.regulation){
+            renderBranches(records,curriculumState.regulation);
+        }else{
+            renderRegulations(records);
+        }
+    }
     function renderCurriculum(){
-        app.innerHTML='<section class="curriculum-page"><div class="curriculum-shell"><a class="back-link" href="#resources"><i class="fa-solid fa-arrow-left"></i> Back to resources</a><div class="curriculum-heading"><div class="eyebrow"><span></span> Curriculum library</div><h1>Find your curriculum.</h1><p>Choose a regulation and branch to open a curriculum PDF or official archive.</p></div><div id="curriculum-content" class="curriculum-content"><div class="loading-state"><i class="fa-solid fa-spinner fa-spin"></i><p>Loading curriculum records…</p></div></div></div></section>';
-        getCurriculumRecords().then(records=>renderRegulations(records)).catch(error=>{console.error('[Curriculum] Unable to load curriculum records',error);document.getElementById('curriculum-content').innerHTML=`<div class="state-card error-state"><div class="soon-icon"><i class="fa-solid fa-triangle-exclamation"></i></div><h1>Curriculum unavailable</h1><p>${escapeHtml(error.message)}</p><button class="form-button" id="curriculum-retry" type="button">Try again <i class="fa-solid fa-rotate-right"></i></button></div>`;document.getElementById('curriculum-retry').addEventListener('click',()=>{curriculumCache.records=null;renderCurriculum()})});
+        app.innerHTML='<section class="curriculum-page"><div class="curriculum-shell"><a class="back-link" href="#resources"><i class="fa-solid fa-arrow-left"></i> Back to resources</a><div class="curriculum-heading"><div class="eyebrow"><span></span> Curriculum library</div><h1>Find your curriculum.</h1><p>Choose a regulation and branch to open a curriculum PDF or official archive.</p></div><div id="curriculum-content" class="curriculum-content"></div></div></section>';
+        const initialRecords=loadStoredCurriculum();
+        const initialSignature=curriculumSignature(initialRecords);
+        curriculumState.view='regulations';
+        curriculumState.regulation=null;
+        curriculumState.branch=null;
+        renderRegulations(initialRecords);
+        if(!curriculumCache.fresh){
+            getCurriculumRecords().then(records=>{
+                if(curriculumSignature(records)!==initialSignature){
+                    renderCurrentCurriculumView(records);
+                }
+            }).catch(error=>{
+                console.warn('[Curriculum] Background refresh failed; showing cached/official archives',error);
+            });
+        }
     }
     function renderRegulations(records){
+        curriculumState.view='regulations';
+        curriculumState.regulation=null;
+        curriculumState.branch=null;
         const values=[...new Set([...records.map(record=>record.regulation).filter(Boolean),...Object.keys(officialArchives)])].sort();
         const content=document.getElementById('curriculum-content');
+        if(!content)return;
         if(!values.length){console.warn('[Curriculum] No regulations were returned from public.curriculum.');content.innerHTML='<div class="empty-state"><i class="fa-regular fa-folder-open"></i><h2>No visible curriculum records</h2><p>Supabase returned no rows for this project.</p></div>';return}
-        content.innerHTML='<div class="selection-step"><span class="step-number">01</span><div><h2>Choose a regulation</h2><p>Available in the curriculum database.</p></div></div><div class="choice-grid">'+values.map(value=>`<button class="choice-card" data-regulation="${escapeHtml(value)}"><strong>${escapeHtml(value)}</strong><span>View branches <i class="fa-solid fa-arrow-right"></i></span></button>`).join('')+'</div>';
-        content.querySelectorAll('[data-regulation]').forEach(button=>button.addEventListener('click',()=>renderBranches(records,button.dataset.regulation)));
+        content.innerHTML='<div class="selection-step"><span class="step-number">01</span><div><h2>Choose a regulation</h2><p>Available in the curriculum database and official SBTET archives.</p></div></div><div class="choice-grid">'+values.map(value=>`<button class="choice-card" data-regulation="${escapeHtml(value)}"><strong>${escapeHtml(value)}</strong><span>View branches <i class="fa-solid fa-arrow-right"></i></span></button>`).join('')+'</div>';
+        content.querySelectorAll('[data-regulation]').forEach(button=>button.addEventListener('click',()=>renderBranches(curriculumCache.records||records,button.dataset.regulation)));
     }
     function officialArchiveMarkup(){
         const archives=officialArchives.C26;
         return `<section class="official-source-section"><div class="official-source-heading"><div><span class="source-badge"><i class="fa-solid fa-building-columns"></i> Official SBTET source</span><h2>C26 official archives</h2><p>C26 is shown separately with each official branch ZIP published by SBTET. These files are not copied to this website.</p></div><a class="official-page-link" href="${officialArchivePage}" target="_blank" rel="noopener noreferrer">Open syllabus page <i class="fa-solid fa-arrow-up-right-from-square"></i></a></div><div class="archive-grid">${Object.entries(archives).map(([code,archive])=>`<a class="archive-card" href="${archive.url}" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-file-zipper"></i><span><strong>${escapeHtml(archive.label)}</strong><small>C26 ZIP archive · official source</small></span><i class="fa-solid fa-arrow-up-right-from-square archive-arrow"></i></a>`).join('')}</div></section>`;
     }
     function renderBranches(records,regulation){
+        curriculumState.view='branches';
+        curriculumState.regulation=regulation;
+        curriculumState.branch=null;
         const regulationKey=normalizeValue(regulation);
         const databaseBranches=records.filter(record=>normalizeValue(record.regulation)===regulationKey&&String(record.branch||'').trim()&&!(regulationKey==='c24'&&['cse','eee'].includes(normalizeValue(record.branch)))).map(record=>[normalizeValue(record.branch),String(record.branch).trim()]);
         const officialBranchSet=officialArchives[regulationKey.toUpperCase()]||{};
         const officialBranches=Object.keys(officialBranchSet).map(code=>[normalizeValue(code),code]);
         const values=[...new Map([...databaseBranches,...officialBranches]).values()].sort((a,b)=>a.localeCompare(b));
         const content=document.getElementById('curriculum-content');
+        if(!content)return;
         content.innerHTML=`<button class="step-back" id="curriculum-back"><i class="fa-solid fa-arrow-left"></i> Regulations</button><div class="selection-step"><span class="step-number">02</span><div><h2>Choose a branch</h2><p>${escapeHtml(regulation)} curriculum</p></div></div><div class="choice-grid branch-grid">${values.map(value=>`<button class="choice-card" data-branch="${escapeHtml(value)}"><strong>${escapeHtml(value)}</strong><span>${escapeHtml(officialBranchSet[value]?officialBranchSet[value].label.split(' — ')[1]:(branchNames[value]||'Engineering branch'))} <i class="fa-solid fa-arrow-right"></i></span></button>`).join('')}</div>`;
-        document.getElementById('curriculum-back').addEventListener('click',()=>renderRegulations(records));
-        content.querySelectorAll('[data-branch]').forEach(button=>button.addEventListener('click',()=>renderDocumentsForBranch(records,regulation,button.dataset.branch)));
+        document.getElementById('curriculum-back').addEventListener('click',()=>renderRegulations(curriculumCache.records||records));
+        content.querySelectorAll('[data-branch]').forEach(button=>button.addEventListener('click',()=>renderDocumentsForBranch(curriculumCache.records||records,regulation,button.dataset.branch)));
     }
     function renderDocumentsForBranch(records,regulation,branch){
         const branchRecords=records.filter(record=>normalizeValue(record.regulation)===normalizeValue(regulation)&&normalizeValue(record.branch)===normalizeValue(branch));
         renderDocuments(branchRecords,records,regulation,branch);
     }
     function renderDocuments(records,sourceRecords,regulation,branch){
+        curriculumState.view='documents';
+        curriculumState.regulation=regulation;
+        curriculumState.branch=branch;
         const content=document.getElementById('curriculum-content');
+        if(!content)return;
         const subtitle=`${escapeHtml(regulation)} · ${escapeHtml(branch)}`;
         const officialArchive=(officialArchives[normalizeValue(regulation).toUpperCase()]||{})[branch]||null;
         const databaseDocuments=normalizeValue(regulation)==='c24'?'':records.map(record=>{const url=String(record.file_url||'').trim();const valid=/^https?:\/\//i.test(url);return `<article class="document-card"><i class="fa-regular fa-file-pdf"></i><div><h3>${escapeHtml(record.title||'Curriculum document')}</h3><p>${subtitle}</p></div>${valid?`<a class="document-action" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">View Curriculum <i class="fa-solid fa-arrow-up-right-from-square"></i></a>`:'<span class="invalid-url">PDF link unavailable</span>'}</article>`}).join('');
         const officialDocument=officialArchive?`<article class="document-card official-document-card"><i class="fa-solid fa-file-zipper"></i><div><h3>${escapeHtml(officialArchive.label)}</h3><p>${subtitle} · Official SBTET ZIP archive</p></div><a class="document-action" href="${officialArchive.url}" target="_blank" rel="noopener noreferrer">Open Archive <i class="fa-solid fa-arrow-up-right-from-square"></i></a></article>`:`<article class="document-card official-document-card"><i class="fa-solid fa-building-columns"></i><div><h3>Official SBTET syllabus source</h3><p>${subtitle} · Official source page</p></div><a class="document-action" href="${officialArchivePage}" target="_blank" rel="noopener noreferrer">Open Source <i class="fa-solid fa-arrow-up-right-from-square"></i></a></article>`;
         content.innerHTML=`<button class="step-back" id="curriculum-back"><i class="fa-solid fa-arrow-left"></i> Branches</button><div class="selection-step"><span class="step-number">03</span><div><h2>Curriculum documents</h2><p>${subtitle}</p></div></div><div class="document-grid">${databaseDocuments}${officialDocument}</div>`;
-        document.getElementById('curriculum-back').addEventListener('click',()=>renderBranches(sourceRecords,regulation));
+        document.getElementById('curriculum-back').addEventListener('click',()=>renderBranches(curriculumCache.records||sourceRecords,regulation));
     }
     function bindCards(){document.querySelectorAll('[data-resource]').forEach(card=>card.addEventListener('click',event=>{if(['previous-year-papers','curriculum','attendance','notifications'].includes(card.dataset.resource)){event.preventDefault();navigate(card.dataset.resource)}}))}
     document.getElementById('close-selection').addEventListener('click',closeSelection);
@@ -260,4 +312,6 @@ document.addEventListener('DOMContentLoaded', () => {
     window.addEventListener('popstate',event=>{if(window.location.hash==='#previous-year-papers') renderPaperView(event.state||{paperView:'branches'});else renderRoute();});
     bindCards();
     hydrateHomeNotifications();
+    loadStoredCurriculum();
+    setTimeout(()=>getCurriculumRecords().catch(error=>console.warn('[Curriculum] Prefetch failed',error)),800);
 });
