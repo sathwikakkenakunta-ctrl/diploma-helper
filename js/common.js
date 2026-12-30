@@ -94,6 +94,36 @@ window.DiplomaLearn = (() => {
                 </div>
             `;
         }
+
+        if (activePage !== 'home' && !document.getElementById('floating-back-btn')) {
+            const fab = document.createElement('button');
+            fab.id = 'floating-back-btn';
+            fab.type = 'button';
+            fab.className = 'floating-back-btn';
+            fab.setAttribute('aria-label', 'Go back');
+            fab.innerHTML = '<i class="fa-solid fa-arrow-left"></i><span>Back</span>';
+            fab.addEventListener('click', () => {
+                // Step back inside multi-step views first if available
+                const stepBack = document.querySelector('#paper-back, #tt-goto-step2, #curr-step2, #tt-goto-step1, #curr-step1');
+                if (stepBack) {
+                    stepBack.click();
+                    window.scrollTo({top: 0, behavior: 'smooth'});
+                    return;
+                }
+                if (document.referrer && new URL(document.referrer).origin === window.location.origin) {
+                    window.history.back();
+                } else {
+                    window.location.href = 'index.html';
+                }
+            });
+            document.body.appendChild(fab);
+
+            const updateVisibility = () => {
+                fab.classList.toggle('visible', window.scrollY > 60);
+            };
+            window.addEventListener('scroll', updateVisibility, {passive: true});
+            updateVisibility();
+        }
     }
 
     function notificationItems(value) {
