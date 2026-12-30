@@ -3,254 +3,313 @@ document.addEventListener('DOMContentLoaded', () => {
     initChrome('timetables');
 
     const root = document.getElementById('timetables-root');
+
+    // Simple, separated exam options (4th Sem and 5th Sem are separate!)
+    const OPTIONS = [
+        {
+            id: 'c26-1yr',
+            schemeId: 'c26-mid2',
+            semester: '1YR',
+            title: 'C-26 · 1st Year',
+            subtitle: 'Mid-II Exam',
+            timing: '11:30 AM & 3:30 PM',
+            tone: 'opt-teal',
+            icon: 'fa-solid fa-seedling',
+        },
+        {
+            id: 'c26-ame-2sem',
+            schemeId: 'c26-ame-mid1',
+            semester: '2SEM',
+            title: 'C-26 · AME 2nd Sem',
+            subtitle: 'Mid-I Exam',
+            timing: '11:30 AM & 3:30 PM',
+            tone: 'opt-blue',
+            icon: 'fa-solid fa-plane',
+        },
+        {
+            id: 'c24-4sem',
+            schemeId: 'c24-mid1',
+            semester: '4SEM',
+            title: 'C-24 · 4th Semester',
+            subtitle: 'Mid-I Exam',
+            timing: '9:30 AM & 1:30 PM',
+            tone: 'opt-indigo',
+            icon: 'fa-solid fa-layer-group',
+        },
+        {
+            id: 'c24-5sem',
+            schemeId: 'c24-mid1',
+            semester: '5SEM',
+            title: 'C-24 · 5th Semester',
+            subtitle: 'Mid-I Exam',
+            timing: '9:30 AM & 1:30 PM',
+            tone: 'opt-purple',
+            icon: 'fa-solid fa-graduation-cap',
+        },
+    ];
+
     const state = {
         data: null,
-        schemeId: 'c26-mid2',
-        branchCode: '',
-        semester: 'ALL',
-        search: '',
+        optionId: null,   // null until user picks a scheme/semester
+        branchCode: null, // null until user picks a branch
+        branchSearch: '',
     };
 
-    function formatDayHeading(isoDate) {
+    function getScheme(option) {
+        return state.data.schemes.find(s => s.id === option.schemeId);
+    }
+
+    function getBranchesForOption(option) {
+        const scheme = getScheme(option);
+        if (!scheme) return [];
+        return scheme.branches.filter(b => b.exams.some(e => e.semester === option.semester));
+    }
+
+    function formatSimpleDate(isoDate) {
         const [y, m, d] = String(isoDate).split('-').map(Number);
         const dt = new Date(y, (m || 1) - 1, d || 1);
-        if (Number.isNaN(dt.getTime())) return {title: isoDate, sub: ''};
+        if (Number.isNaN(dt.getTime())) return isoDate;
+        const dayName = dt.toLocaleDateString('en-IN', {weekday: 'short'});
+        const monthName = dt.toLocaleDateString('en-IN', {month: 'short'});
+        return `${dayName}, ${d} ${monthName} ${y}`;
+    }
+
+    function formatSimpleTime(raw) {
+        const s = String(raw || '').replace(/\s+To\s+/i, ' – ').replace(/\b0(\d):/g, '$1:');
+        const isAfternoon = /0?[1-5]:\d{2}\s*PM/i.test(s.split('–')[0]);
         return {
-            title: dt.toLocaleDateString('en-IN', {weekday: 'long', day: '2-digit', month: 'short', year: 'numeric'}),
-            sub: `${String(d).padStart(2, '0')}-${String(m).padStart(2, '0')}-${y}`,
+            label: s,
+            session: isAfternoon ? 'Afternoon' : 'Morning',
+            cls: isAfternoon ? 'session-pm' : 'session-am',
         };
     }
 
-    function activeScheme() {
-        return state.data.schemes.find(s => s.id === state.schemeId) || state.data.schemes[0];
+    function heroMarkup() {
+        return `
+            <section class="tt-hero tt-hero-compact">
+                <div class="tt-hero-top">
+                    <span class="tt-badge"><i class="fa-solid fa-building-columns"></i> SBTET Telangana</span>
+                    <span class="tt-badge tt-badge-accent">Jan 2027</span>
+                </div>
+                <h1>Mid Exam Timetable</h1>
+                <p class="tt-hero-sub">Exam dates: <strong>2 Jan, 4 Jan &amp; 5 Jan 2027</strong> · Pick your scheme, semester, and branch below to view your schedule.</p>
+            </section>
+        `;
     }
 
-    function activeBranch(scheme) {
-        return scheme.branches.find(b => b.code === state.branchCode) || scheme.branches[0];
-    }
+    function renderStep1() {
+        state.optionId = null;
+        state.branchCode = null;
+        state.branchSearch = '';
 
-    function renderError(message) {
         root.innerHTML = `
-            <div class="state-card">
-                <div class="soon-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
-                <h1>Timetables unavailable</h1>
-                <p>${escapeHtml(message)}</p>
-                <button class="form-button" id="tt-retry" type="button">Try again <i class="fa-solid fa-rotate-right"></i></button>
+            ${heroMarkup()}
+            <div class="tt-step-bar">
+                <span class="step-pill active">1. Scheme &amp; Sem</span>
+                <span class="step-pill">2. Branch</span>
+                <span class="step-pill">3. Timetable</span>
+            </div>
+            <div class="selection-step" style="margin-bottom:14px;">
+                <span class="step-number">01</span>
+                <div>
+                    <h2>Select your exam</h2>
+                    <p>Choose your scheme and semester.</p>
+                </div>
+            </div>
+            <div class="tt-option-grid">
+                ${OPTIONS.map(opt => {
+                    const count = getBranchesForOption(opt).length;
+                    return `
+                        <button class="tt-option-card ${opt.tone}" type="button" data-option="${opt.id}">
+                            <div class="tt-option-icon"><i class="${opt.icon}"></i></div>
+                            <div class="tt-option-body">
+                                <strong>${escapeHtml(opt.title)}</strong>
+                                <span>${escapeHtml(opt.subtitle)} · ${escapeHtml(opt.timing)}</span>
+                                <small>${count} branch${count === 1 ? '' : 'es'}</small>
+                            </div>
+                            <i class="fa-solid fa-chevron-right tt-option-arrow"></i>
+                        </button>
+                    `;
+                }).join('')}
             </div>
         `;
-        document.getElementById('tt-retry')?.addEventListener('click', loadData);
+
+        root.querySelectorAll('[data-option]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                state.optionId = btn.dataset.option;
+                state.branchCode = null;
+                state.branchSearch = '';
+                const opt = OPTIONS.find(o => o.id === state.optionId);
+                const branches = getBranchesForOption(opt);
+                // If only 1 branch (like AME), go straight to its timetable!
+                if (branches.length === 1) {
+                    state.branchCode = branches[0].code;
+                    renderStep3();
+                } else {
+                    renderStep2();
+                }
+                window.scrollTo({top: 0, behavior: 'smooth'});
+            });
+        });
     }
 
-    function renderSchedule() {
-        const scheme = activeScheme();
-        const branch = activeBranch(scheme);
-        const term = normalizeValue(state.search);
+    function renderStep2() {
+        const option = OPTIONS.find(o => o.id === state.optionId);
+        const branches = getBranchesForOption(option);
 
-        const filtered = branch.exams.filter(exam => {
-            if (state.semester !== 'ALL' && exam.semester !== state.semester) return false;
-            if (!term) return true;
-            return normalizeValue(`${exam.subject} ${exam.code} ${exam.pcode} ${exam.dateDisplay} ${exam.time} ${exam.semester}`).includes(term);
+        root.innerHTML = `
+            ${heroMarkup()}
+            <div class="tt-step-bar">
+                <button class="step-pill done" type="button" id="tt-goto-step1"><i class="fa-solid fa-check"></i> ${escapeHtml(option.title)}</button>
+                <span class="step-pill active">2. Branch</span>
+                <span class="step-pill">3. Timetable</span>
+            </div>
+            <div class="selection-step" style="margin-bottom:14px;">
+                <span class="step-number">02</span>
+                <div>
+                    <h2>Choose your branch</h2>
+                    <p>${escapeHtml(option.title)} · ${escapeHtml(option.subtitle)}</p>
+                </div>
+            </div>
+            <label class="paper-search" style="margin-bottom:14px;display:flex;">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <span class="sr-only">Search branch</span>
+                <input id="tt-branch-search" type="search" value="${escapeHtml(state.branchSearch)}" placeholder="Search branch (e.g. CSE, Civil, Mech)" autocomplete="off">
+            </label>
+            <div class="tt-branch-grid" id="tt-branch-grid"></div>
+        `;
+
+        document.getElementById('tt-goto-step1')?.addEventListener('click', renderStep1);
+
+        const paintBranches = () => {
+            const term = normalizeValue(state.branchSearch);
+            const visible = branches.filter(b => !term || normalizeValue(`${b.code} ${b.name}`).includes(term));
+            const grid = document.getElementById('tt-branch-grid');
+            if (!grid) return;
+            if (!visible.length) {
+                grid.innerHTML = '<div class="empty-state"><i class="fa-regular fa-folder-open"></i><h3>No branch found</h3><p>Try a different keyword.</p></div>';
+                return;
+            }
+            grid.innerHTML = visible.map(b => `
+                <button class="tt-branch-btn" type="button" data-branch="${escapeHtml(b.code)}">
+                    <span class="tt-branch-code">${escapeHtml(b.code)}</span>
+                    <strong>${escapeHtml(b.name)}</strong>
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+            `).join('');
+            grid.querySelectorAll('[data-branch]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    state.branchCode = btn.dataset.branch;
+                    renderStep3();
+                    window.scrollTo({top: 0, behavior: 'smooth'});
+                });
+            });
+        };
+
+        document.getElementById('tt-branch-search')?.addEventListener('input', e => {
+            state.branchSearch = e.target.value;
+            paintBranches();
         });
 
-        // Update hero meta strip
-        const metaSlots = document.getElementById('tt-meta-slots');
-        if (metaSlots) metaSlots.textContent = scheme.slots.map(s => s.replace(' To ', ' – ')).join(' · ');
+        paintBranches();
+    }
 
-        // Branch header card
-        const branchHeader = document.getElementById('tt-branch-header');
-        if (branchHeader) {
-            branchHeader.innerHTML = `
-                <div>
-                    <span class="tt-branch-code">${escapeHtml(branch.code)}</span>
-                    <h2>${escapeHtml(branch.name)}</h2>
-                    <p>${escapeHtml(scheme.fullTitle)} · ${escapeHtml(scheme.examType)}</p>
-                </div>
-                <span class="tt-count-chip">${filtered.length} exam${filtered.length === 1 ? '' : 's'}</span>
-            `;
-        }
-
-        // Group by date
-        const groupsRoot = document.getElementById('tt-groups');
-        if (!groupsRoot) return;
-        if (!filtered.length) {
-            groupsRoot.innerHTML = `
-                <div class="empty-state">
-                    <i class="fa-regular fa-calendar-xmark"></i>
-                    <h3>No matching exams</h3>
-                    <p>Try clearing the search term or choosing another semester/branch.</p>
-                </div>
-            `;
+    function renderStep3() {
+        const option = OPTIONS.find(o => o.id === state.optionId);
+        const branches = getBranchesForOption(option);
+        const branch = branches.find(b => b.code === state.branchCode);
+        if (!branch) {
+            renderStep2();
             return;
         }
 
+        const exams = branch.exams.filter(e => e.semester === option.semester);
         const byDate = new Map();
-        filtered.forEach(exam => {
-            if (!byDate.has(exam.date)) byDate.set(exam.date, []);
-            byDate.get(exam.date).push(exam);
+        exams.forEach(e => {
+            if (!byDate.has(e.date)) byDate.set(e.date, []);
+            byDate.get(e.date).push(e);
         });
-
         const sortedDates = [...byDate.keys()].sort();
-        groupsRoot.innerHTML = sortedDates.map(isoDate => {
-            const heading = formatDayHeading(isoDate);
-            const items = byDate.get(isoDate).sort((a, b) => {
-                const aPm = a.time.includes('PM') && !a.time.startsWith('11:');
-                const bPm = b.time.includes('PM') && !b.time.startsWith('11:');
-                return (aPm - bPm) || a.semester.localeCompare(b.semester) || a.code.localeCompare(b.code);
-            });
-            return `
-                <section class="tt-date-group">
-                    <div class="tt-date-head">
-                        <div class="tt-date-head-left">
-                            <span class="tt-date-icon"><i class="fa-regular fa-calendar"></i></span>
-                            <div>
-                                <strong>${escapeHtml(heading.title)}</strong>
-                                <small>${escapeHtml(heading.sub)}</small>
-                            </div>
-                        </div>
-                        <span class="tt-count-chip">${items.length} paper${items.length === 1 ? '' : 's'}</span>
-                    </div>
-                    <div class="tt-exam-list">
-                        ${items.map(exam => `
-                            <article class="tt-exam-card">
-                                <div class="tt-exam-main">
-                                    <div class="tt-exam-tags">
-                                        <span class="tt-tag tt-tag-time"><i class="fa-regular fa-clock"></i> ${escapeHtml(exam.time.replace(' To ', ' – '))}</span>
-                                        <span class="tt-tag tt-tag-sem">${escapeHtml(exam.semester)}</span>
-                                        ${exam.common ? '<span class="tt-tag tt-tag-common">Common</span>' : ''}
-                                    </div>
-                                    <h3 class="tt-exam-title">${escapeHtml(exam.subject)}</h3>
-                                </div>
-                                <div class="tt-exam-codes">
-                                    <div class="tt-code-box">
-                                        <small>Subject Code</small>
-                                        <strong>${escapeHtml(exam.code)}</strong>
-                                    </div>
-                                    <div class="tt-code-box">
-                                        <small>PCODE</small>
-                                        <strong>${escapeHtml(exam.pcode)}</strong>
-                                    </div>
-                                </div>
-                            </article>
-                        `).join('')}
-                    </div>
-                </section>
-            `;
-        }).join('');
-    }
-
-    function renderShell() {
-        const scheme = activeScheme();
-        if (!scheme.branches.some(b => b.code === state.branchCode)) {
-            state.branchCode = scheme.branches[0]?.code || '';
-        }
-        if (state.semester !== 'ALL' && !scheme.semesters.includes(state.semester)) {
-            state.semester = 'ALL';
-        }
-
-        const showSemPills = scheme.semesters.length > 1;
 
         root.innerHTML = `
-            <section class="tt-hero">
-                <div class="tt-hero-top">
-                    <span class="tt-badge"><i class="fa-solid fa-building-columns"></i> SBTET Telangana · Hyderabad</span>
-                    <span class="tt-badge tt-badge-accent"><i class="fa-solid fa-circle-check"></i> Official Schedule</span>
-                </div>
-                <h1>${escapeHtml(state.data.title)}</h1>
-                <p class="tt-hero-sub">C-26 Scheme (I Year Mid-II), C-26 AME (II Sem Mid-I) and C-24 Scheme (IV &amp; V Sem Mid-I) — displayed directly below without needing any PDF download.</p>
-                <div class="tt-meta-strip">
-                    <div class="tt-meta-box">
-                        <small>Exam Dates</small>
-                        <strong>02, 04 &amp; 05 Jan 2027</strong>
-                    </div>
-                    <div class="tt-meta-box">
-                        <small>Circular Issued</small>
-                        <strong>${escapeHtml(state.data.issuedDate)}</strong>
-                    </div>
-                    <div class="tt-meta-box">
-                        <small>Session Timings</small>
-                        <strong id="tt-meta-slots">${escapeHtml(scheme.slots.map(s => s.replace(' To ', ' – ')).join(' · '))}</strong>
-                    </div>
-                </div>
-            </section>
-
-            <div class="tt-scheme-tabs" role="tablist" aria-label="Exam schemes">
-                ${state.data.schemes.map(s => `
-                    <button class="tt-scheme-tab ${s.id === scheme.id ? 'active' : ''}" type="button" role="tab" aria-selected="${s.id === scheme.id}" data-scheme="${escapeHtml(s.id)}">
-                        <div class="tt-scheme-tab-top">
-                            <strong>${escapeHtml(s.label)}</strong>
-                            <span class="tt-scheme-pill">${escapeHtml(s.badge)}</span>
-                        </div>
-                        <span>${escapeHtml(s.branches.length)} branch${s.branches.length === 1 ? '' : 'es'} · ${escapeHtml(s.semesters.join(' & '))}</span>
-                    </button>
-                `).join('')}
+            ${heroMarkup()}
+            <div class="tt-step-bar">
+                <button class="step-pill done" type="button" id="tt-goto-step1"><i class="fa-solid fa-check"></i> ${escapeHtml(option.title)}</button>
+                ${branches.length > 1
+                    ? `<button class="step-pill done" type="button" id="tt-goto-step2"><i class="fa-solid fa-check"></i> ${escapeHtml(branch.code)}</button>`
+                    : `<span class="step-pill done"><i class="fa-solid fa-check"></i> ${escapeHtml(branch.code)}</span>`
+                }
+                <span class="step-pill active">3. Timetable</span>
             </div>
 
-            <section class="tt-controls" aria-label="Filter timetable">
-                <div class="tt-controls-row">
-                    <div class="tt-field">
-                        <label for="tt-branch-select">Branch</label>
-                        <select class="tt-select" id="tt-branch-select">
-                            ${scheme.branches.map(b => `<option value="${escapeHtml(b.code)}" ${b.code === state.branchCode ? 'selected' : ''}>${escapeHtml(b.code)} — ${escapeHtml(b.name)}</option>`).join('')}
-                        </select>
-                    </div>
-                    <div class="tt-field">
-                        <label for="tt-search-input">Search subject or code</label>
-                        <div class="tt-search-wrap">
-                            <i class="fa-solid fa-magnifying-glass"></i>
-                            <input class="tt-input" id="tt-search-input" type="search" value="${escapeHtml(state.search)}" placeholder="e.g. Maths, CS-105, 261001" autocomplete="off">
-                        </div>
-                    </div>
+            <div class="tt-selected-card">
+                <div>
+                    <span class="tt-branch-code">${escapeHtml(branch.code)}</span>
+                    <h2>${escapeHtml(branch.name)}</h2>
+                    <p>${escapeHtml(option.title)} · ${escapeHtml(option.subtitle)} · ${exams.length} exam${exams.length === 1 ? '' : 's'}</p>
                 </div>
-                ${showSemPills ? `
-                    <div class="tt-sem-pills" role="group" aria-label="Semester filter">
-                        ${['ALL', ...scheme.semesters].map(sem => `
-                            <button class="tt-sem-pill ${state.semester === sem ? 'active' : ''}" type="button" data-sem="${escapeHtml(sem)}">${sem === 'ALL' ? 'All Semesters' : escapeHtml(sem)}</button>
-                        `).join('')}
-                    </div>
-                ` : ''}
-            </section>
+                <button class="tt-change-btn" type="button" id="tt-change-btn">
+                    <i class="fa-solid fa-repeat"></i> Change
+                </button>
+            </div>
 
-            <div class="tt-branch-header" id="tt-branch-header"></div>
-            <div class="tt-groups" id="tt-groups"></div>
+            <div class="tt-simple-days">
+                ${sortedDates.map(isoDate => {
+                    const dayExams = byDate.get(isoDate).sort((a, b) => {
+                        const aPm = formatSimpleTime(a.time).session === 'Afternoon' ? 1 : 0;
+                        const bPm = formatSimpleTime(b.time).session === 'Afternoon' ? 1 : 0;
+                        return (aPm - bPm) || a.code.localeCompare(b.code);
+                    });
+                    return `
+                        <section class="tt-simple-day">
+                            <div class="tt-simple-day-head">
+                                <i class="fa-regular fa-calendar"></i>
+                                <strong>${escapeHtml(formatSimpleDate(isoDate))}</strong>
+                                <span>${dayExams.length} exam${dayExams.length === 1 ? '' : 's'}</span>
+                            </div>
+                            <div class="tt-simple-rows">
+                                ${dayExams.map(exam => {
+                                    const t = formatSimpleTime(exam.time);
+                                    return `
+                                        <div class="tt-simple-row">
+                                            <div class="tt-simple-time ${t.cls}">
+                                                <small>${t.session}</small>
+                                                <strong>${escapeHtml(t.label)}</strong>
+                                            </div>
+                                            <div class="tt-simple-info">
+                                                <h3>${escapeHtml(exam.subject)}</h3>
+                                                <p>
+                                                    <span>Code: <strong>${escapeHtml(exam.code)}</strong></span>
+                                                    <span>PCODE: <strong>${escapeHtml(exam.pcode)}</strong></span>
+                                                    ${exam.common ? '<span class="tt-common-dot">Common</span>' : ''}
+                                                </p>
+                                            </div>
+                                        </div>
+                                    `;
+                                }).join('')}
+                            </div>
+                        </section>
+                    `;
+                }).join('')}
+            </div>
 
             <div class="tt-ref-note">
                 <i class="fa-solid fa-circle-info"></i>
-                <span>Ref: <strong>${escapeHtml(state.data.reference)}</strong> · ${escapeHtml(state.data.board)}</span>
+                <span>Official SBTET Telangana schedule · Ref: <strong>${escapeHtml(state.data.reference)}</strong></span>
             </div>
         `;
 
-        root.querySelectorAll('[data-scheme]').forEach(btn => {
-            btn.addEventListener('click', () => {
-                state.schemeId = btn.dataset.scheme;
-                state.semester = 'ALL';
-                state.search = '';
-                renderShell();
-            });
+        document.getElementById('tt-goto-step1')?.addEventListener('click', renderStep1);
+        document.getElementById('tt-goto-step2')?.addEventListener('click', renderStep2);
+        document.getElementById('tt-change-btn')?.addEventListener('click', () => {
+            if (branches.length > 1) renderStep2();
+            else renderStep1();
+            window.scrollTo({top: 0, behavior: 'smooth'});
         });
-
-        document.getElementById('tt-branch-select')?.addEventListener('change', event => {
-            state.branchCode = event.target.value;
-            renderSchedule();
-        });
-
-        document.getElementById('tt-search-input')?.addEventListener('input', event => {
-            state.search = event.target.value;
-            renderSchedule();
-        });
-
-        root.querySelectorAll('[data-sem]').forEach(btn => {
-            btn.addEventListener('click', () => {
-                state.semester = btn.dataset.sem;
-                root.querySelectorAll('[data-sem]').forEach(p => p.classList.toggle('active', p.dataset.sem === state.semester));
-                renderSchedule();
-            });
-        });
-
-        renderSchedule();
     }
 
     function loadData() {
-        root.innerHTML = '<div class="loading-state"><i class="fa-solid fa-spinner fa-spin"></i><p>Loading exam timetables…</p></div>';
+        root.innerHTML = '<div class="loading-state"><i class="fa-solid fa-spinner fa-spin"></i><p>Loading exam options…</p></div>';
         fetch('./data/timetables.json', {cache: 'no-store'})
             .then(r => {
                 if (!r.ok) throw new Error(`Timetable data could not be loaded (HTTP ${r.status}).`);
@@ -258,10 +317,19 @@ document.addEventListener('DOMContentLoaded', () => {
             })
             .then(data => {
                 state.data = data;
-                state.schemeId = data.schemes[0]?.id || '';
-                renderShell();
+                renderStep1();
             })
-            .catch(error => renderError(error.message || 'Unable to load timetables.'));
+            .catch(error => {
+                root.innerHTML = `
+                    <div class="state-card">
+                        <div class="soon-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                        <h1>Timetables unavailable</h1>
+                        <p>${escapeHtml(error.message || 'Unable to load timetables.')}</p>
+                        <button class="form-button" id="tt-retry" type="button">Try again <i class="fa-solid fa-rotate-right"></i></button>
+                    </div>
+                `;
+                document.getElementById('tt-retry')?.addEventListener('click', loadData);
+            });
     }
 
     loadData();

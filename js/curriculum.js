@@ -3,6 +3,13 @@ document.addEventListener('DOMContentLoaded', () => {
     initChrome('curriculum');
 
     const content = document.getElementById('curriculum-content');
+    const regMeta = {
+        C26: {title: 'C-26 Scheme', desc: 'Latest 2026 curriculum (1st Year & AME)', badge: 'Latest'},
+        C24: {title: 'C-24 Scheme', desc: '2024 curriculum (4th & 5th Sem)', badge: 'Active'},
+        C21: {title: 'C-21 Scheme', desc: '2021 curriculum', badge: '2021'},
+        C18: {title: 'C-18 Scheme', desc: '2018 curriculum', badge: '2018'},
+        ER2020: {title: 'ER-2020', desc: 'Diploma in Pharmacy', badge: 'Pharmacy'},
+    };
     const branchNames = {CSE: 'Computer Science and Engineering', CE: 'Civil Engineering', MN: 'Mining Engineering', ME: 'Mechanical Engineering', EEE: 'Electrical and Electronics Engineering'};
     const officialArchivePage = 'https://www.sbtet.telangana.gov.in/index.html#!/index/ViewSyllabus';
     const officialArchives = {
@@ -61,23 +68,45 @@ document.addEventListener('DOMContentLoaded', () => {
         viewState.view = 'regulations';
         viewState.regulation = null;
         viewState.branch = null;
-        const values = [...new Set([...records.map(r => r.regulation).filter(Boolean), ...Object.keys(officialArchives)])].sort();
+        const order = ['C26', 'C24', 'C21', 'C18', 'ER2020'];
+        const values = [...new Set([...records.map(r => r.regulation).filter(Boolean), ...Object.keys(officialArchives)])]
+            .sort((a, b) => {
+                const ia = order.indexOf(a.toUpperCase());
+                const ib = order.indexOf(b.toUpperCase());
+                return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib) || a.localeCompare(b);
+            });
         content.innerHTML = `
+            <div class="tt-step-bar">
+                <span class="step-pill active">1. Scheme</span>
+                <span class="step-pill">2. Branch</span>
+                <span class="step-pill">3. Syllabus</span>
+            </div>
             <div class="selection-step">
                 <span class="step-number">01</span>
-                <div><h2>Choose a regulation</h2><p>Official SBTET archives and curriculum database.</p></div>
+                <div><h2>Choose your scheme</h2><p>Pick your regulation first.</p></div>
             </div>
-            <div class="choice-grid">
-                ${values.map(v => `
-                    <button class="choice-card" type="button" data-regulation="${escapeHtml(v)}">
-                        <strong>${escapeHtml(v)}</strong>
-                        <span>View branches <i class="fa-solid fa-arrow-right"></i></span>
-                    </button>
-                `).join('')}
+            <div class="tt-option-grid">
+                ${values.map(v => {
+                    const m = regMeta[v.toUpperCase()] || {title: v, desc: 'Diploma curriculum', badge: v};
+                    return `
+                        <button class="tt-option-card opt-indigo" type="button" data-regulation="${escapeHtml(v)}">
+                            <div class="tt-option-icon"><i class="fa-solid fa-layer-group"></i></div>
+                            <div class="tt-option-body">
+                                <strong>${escapeHtml(m.title)}</strong>
+                                <span>${escapeHtml(m.desc)}</span>
+                                <small>${escapeHtml(m.badge)}</small>
+                            </div>
+                            <i class="fa-solid fa-chevron-right tt-option-arrow"></i>
+                        </button>
+                    `;
+                }).join('')}
             </div>
         `;
         content.querySelectorAll('[data-regulation]').forEach(btn => {
-            btn.addEventListener('click', () => renderBranches(cache.records || records, btn.dataset.regulation));
+            btn.addEventListener('click', () => {
+                renderBranches(cache.records || records, btn.dataset.regulation);
+                window.scrollTo({top: 0, behavior: 'smooth'});
+            });
         });
     }
 
@@ -93,24 +122,51 @@ document.addEventListener('DOMContentLoaded', () => {
         const officialBranches = Object.keys(officialSet).map(c => [normalizeValue(c), c]);
         const values = [...new Map([...dbBranches, ...officialBranches]).values()].sort((a, b) => a.localeCompare(b));
         content.innerHTML = `
-            <button class="step-back" id="curriculum-back" type="button"><i class="fa-solid fa-arrow-left"></i> Regulations</button>
-            <div class="selection-step">
+            <div class="tt-step-bar">
+                <button class="step-pill done" type="button" id="curr-step1"><i class="fa-solid fa-check"></i> ${escapeHtml(regulation)}</button>
+                <span class="step-pill active">2. Branch</span>
+                <span class="step-pill">3. Syllabus</span>
+            </div>
+            <div class="selection-step" style="margin-bottom:14px;">
                 <span class="step-number">02</span>
-                <div><h2>Choose a branch</h2><p>${escapeHtml(regulation)} curriculum</p></div>
+                <div><h2>Choose your branch</h2><p>${escapeHtml(regulation)} curriculum</p></div>
             </div>
-            <div class="choice-grid">
-                ${values.map(v => `
-                    <button class="choice-card" type="button" data-branch="${escapeHtml(v)}">
-                        <strong>${escapeHtml(v)}</strong>
-                        <span>${escapeHtml(officialSet[v] ? officialSet[v].label.split(' — ')[1] : (branchNames[v] || 'Engineering branch'))} <i class="fa-solid fa-arrow-right"></i></span>
-                    </button>
-                `).join('')}
-            </div>
+            <label class="paper-search" style="margin-bottom:14px;display:flex;">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <span class="sr-only">Search branch</span>
+                <input id="curr-branch-search" type="search" placeholder="Search branch (e.g. CSE, Civil, Mech)" autocomplete="off">
+            </label>
+            <div class="tt-branch-grid" id="curr-branch-grid"></div>
         `;
-        document.getElementById('curriculum-back')?.addEventListener('click', () => renderRegulations(cache.records || records));
-        content.querySelectorAll('[data-branch]').forEach(btn => {
-            btn.addEventListener('click', () => renderDocuments(cache.records || records, regulation, btn.dataset.branch));
-        });
+        document.getElementById('curr-step1')?.addEventListener('click', () => renderRegulations(cache.records || records));
+
+        const paint = (term = '') => {
+            const q = normalizeValue(term);
+            const grid = document.getElementById('curr-branch-grid');
+            const list = values.filter(v => {
+                const full = officialSet[v] ? officialSet[v].label.split(' — ')[1] : (branchNames[v] || 'Engineering branch');
+                return !q || normalizeValue(`${v} ${full}`).includes(q);
+            });
+            grid.innerHTML = list.length ? list.map(v => {
+                const full = officialSet[v] ? officialSet[v].label.split(' — ')[1] : (branchNames[v] || 'Engineering branch');
+                return `
+                    <button class="tt-branch-btn" type="button" data-branch="${escapeHtml(v)}">
+                        <span class="tt-branch-code">${escapeHtml(v)}</span>
+                        <strong>${escapeHtml(full)}</strong>
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+                `;
+            }).join('') : '<div class="empty-state"><i class="fa-regular fa-folder-open"></i><h3>No branch found</h3><p>Try a different keyword.</p></div>';
+            grid.querySelectorAll('[data-branch]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    renderDocuments(cache.records || records, regulation, btn.dataset.branch);
+                    window.scrollTo({top: 0, behavior: 'smooth'});
+                });
+            });
+        };
+
+        document.getElementById('curr-branch-search')?.addEventListener('input', e => paint(e.target.value));
+        paint();
     }
 
     function renderDocuments(allRecords, regulation, branch) {
@@ -145,14 +201,19 @@ document.addEventListener('DOMContentLoaded', () => {
             </article>
         `;
         content.innerHTML = `
-            <button class="step-back" id="curriculum-back" type="button"><i class="fa-solid fa-arrow-left"></i> Branches</button>
+            <div class="tt-step-bar">
+                <button class="step-pill done" type="button" id="curr-step1"><i class="fa-solid fa-check"></i> ${escapeHtml(regulation)}</button>
+                <button class="step-pill done" type="button" id="curr-step2"><i class="fa-solid fa-check"></i> ${escapeHtml(branch)}</button>
+                <span class="step-pill active">3. Syllabus</span>
+            </div>
             <div class="selection-step">
                 <span class="step-number">03</span>
                 <div><h2>Curriculum documents</h2><p>${subtitle}</p></div>
             </div>
             <div class="document-grid">${dbDocs}${officialDoc}</div>
         `;
-        document.getElementById('curriculum-back')?.addEventListener('click', () => renderBranches(cache.records || allRecords, regulation));
+        document.getElementById('curr-step1')?.addEventListener('click', () => renderRegulations(cache.records || allRecords));
+        document.getElementById('curr-step2')?.addEventListener('click', () => renderBranches(cache.records || allRecords, regulation));
     }
 
     const initial = loadStored();
