@@ -33,9 +33,9 @@ window.DiplomaLearn = (() => {
         if (navRoot) {
             navRoot.innerHTML = `
                 <div class="nav-inner">
-                    <a class="brand" href="index.html" aria-label="DiplomaLearn home">
+                    <a class="brand" href="index.html" aria-label="DiplomaHelper home">
                         <span class="brand-mark"><i class="fa-solid fa-book-open"></i></span>
-                        <span class="brand-text">Diploma<span>Learn</span></span>
+                        <span class="brand-text">Diploma<span>Helper</span></span>
                     </a>
                     <div class="nav-links" aria-label="Primary navigation">
                         ${NAV_PAGES.map(p => `<a href="${p.href}" class="${p.id === activePage ? 'active' : ''}">${p.label}</a>`).join('')}
@@ -88,9 +88,9 @@ window.DiplomaLearn = (() => {
                 <div class="footer-inner">
                     <a class="brand" href="index.html">
                         <span class="brand-mark"><i class="fa-solid fa-book-open"></i></span>
-                        <span class="brand-text">Diploma<span>Learn</span></span>
+                        <span class="brand-text">Diploma<span>Helper</span></span>
                     </a>
-                    <small>© ${new Date().getFullYear()} DiplomaLearn · Built for Telangana diploma students.</small>
+                    <small>© ${new Date().getFullYear()} DiplomaHelper · Built for Telangana diploma students.</small>
                 </div>
             `;
         }
