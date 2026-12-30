@@ -114,17 +114,25 @@
             </div>
         </section>
 
-        <section class="home-notifications">
-            <div class="home-notifications-heading">
-                <div>
-                    <div class="eyebrow">Official SBTET feed</div>
-                    <h2>Latest notifications.</h2>
+        <section class="home-notifications home-notifications-dropdown" id="home-notifications-dropdown">
+            <button class="notif-dropdown-toggle" id="notif-dropdown-toggle" type="button" aria-expanded="false" aria-controls="notif-dropdown-panel">
+                <span class="notif-toggle-left">
+                    <span class="notif-toggle-icon"><i class="fa-regular fa-bell"></i></span>
+                    <span class="notif-toggle-text">
+                        <strong>Latest notifications</strong>
+                        <small id="home-notifications-status" role="status">Tap to view official SBTET updates</small>
+                    </span>
+                </span>
+                <span class="notif-toggle-right">
+                    <span class="notif-count-badge" id="notif-count-badge" hidden>0</span>
+                    <i class="fa-solid fa-chevron-down notif-chevron"></i>
+                </span>
+            </button>
+            <div class="notif-dropdown-panel" id="notif-dropdown-panel" hidden>
+                <div id="home-notifications-list" class="home-notifications-list">
+                    <div class="home-notifications-empty"><i class="fa-solid fa-spinner fa-spin"></i><span>Loading official notifications…</span></div>
                 </div>
-                <a class="home-notifications-link" href="notifications.html">View all <i class="fa-solid fa-arrow-right"></i></a>
-            </div>
-            <div id="home-notifications-status" class="home-notifications-status" role="status"></div>
-            <div id="home-notifications-list" class="home-notifications-list">
-                <div class="loading-state"><i class="fa-solid fa-spinner fa-spin"></i><p>Loading official notifications…</p></div>
+                <a class="notif-view-all" href="notifications.html">View all notifications <i class="fa-solid fa-arrow-right"></i></a>
             </div>
         </section>
     </main>
