@@ -1,0 +1,171 @@
+/* =====================================================================
+   HULK THEME (data-theme="hulk")
+   Gamma emerald green, royal purple & soft sage-mint polish
+   ===================================================================== */
+
+html[data-theme="hulk"],
+html[data-theme="hulk"] body,
+html[data-theme="hulk"] .site-nav,
+html[data-theme="hulk"] .bottom-nav,
+html[data-theme="hulk"] .mobile-menu,
+html[data-theme="hulk"] .hero-pill,
+html[data-theme="hulk"] .resource-card,
+html[data-theme="hulk"] .card-cat-icon,
+html[data-theme="hulk"] .card-pill,
+html[data-theme="hulk"] .home-notifications-dropdown,
+html[data-theme="hulk"] .notif-toggle-icon,
+html[data-theme="hulk"] .notif-count-badge,
+html[data-theme="hulk"] .notif-view-all,
+html[data-theme="hulk"] .site-footer {
+    transition: background 0.35s ease, background-color 0.35s ease, color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+html[data-theme="hulk"] main,
+html[data-theme="hulk"] .site-footer {
+    position: relative;
+    z-index: 1;
+}
+
+html[data-theme="hulk"] body {
+    background: linear-gradient(165deg, #f2fcf5 0%, #f0fdf4 52%, #f5f3ff 100%);
+    background-attachment: fixed;
+    color: #14261c;
+}
+
+html[data-theme="hulk"] .site-nav {
+    background: linear-gradient(180deg, rgba(242, 252, 245, 0.84) 0%, rgba(245, 243, 255, 0.62) 100%);
+    border-bottom-color: rgba(21, 128, 61, 0.14);
+    box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.78), 0 4px 18px rgba(21, 128, 61, 0.06);
+}
+
+html[data-theme="hulk"] .brand-mark {
+    background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 3px 10px rgba(21, 128, 61, 0.28);
+}
+
+html[data-theme="hulk"] .brand-text span { color: #6d28d9; }
+
+html[data-theme="hulk"] .nav-links a.active,
+html[data-theme="hulk"] .mobile-menu a.active {
+    background: linear-gradient(135deg, #15803d 0%, #166534 100%);
+    color: #fff;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.26), 0 3px 10px rgba(21, 128, 61, 0.26);
+}
+
+html[data-theme="hulk"] .nav-links a:hover {
+    background: rgba(22, 163, 74, 0.12);
+    color: #166534;
+}
+
+html[data-theme="hulk"] .bottom-nav {
+    background: linear-gradient(180deg, rgba(242, 252, 245, 0.8) 0%, rgba(245, 243, 255, 0.56) 100%);
+    border-color: rgba(255, 255, 255, 0.92);
+    box-shadow: inset 0 1.25px 0.75px rgba(255, 255, 255, 0.98), 0 0 0 0.5px rgba(21, 128, 61, 0.14), 0 12px 30px rgba(21, 128, 61, 0.14);
+}
+
+html[data-theme="hulk"] .bottom-nav-item.active {
+    background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+    color: #fff;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 4px 12px rgba(21, 128, 61, 0.3);
+}
+
+html[data-theme="hulk"] .hero-kicker { color: #15803d; }
+html[data-theme="hulk"] .home-hero h1 { color: #14261c; }
+html[data-theme="hulk"] .section-heading h2 { color: #14261c; }
+html[data-theme="hulk"] .section-heading p { color: #6d28d9; }
+
+html[data-theme="hulk"] .hero-pill.active,
+html[data-theme="hulk"] .hero-pill:hover {
+    background: linear-gradient(135deg, #15803d 0%, #16a34a 100%);
+    color: #fff;
+    border: 1.5px solid #a78bfa;
+    box-shadow: 0 6px 18px rgba(21, 128, 61, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+
+html[data-theme="hulk"] .resource-card {
+    border: 1px solid rgba(255, 255, 255, 0.92);
+    color: #14261c;
+}
+
+html[data-theme="hulk"] .resource-card.pastel-blush {
+    background: linear-gradient(145deg, #dcfce7 0%, #bbf7d0 55%, #86efac 100%);
+    --glow-a: #16a34a; --glow-b: #22c55e;
+    --glow-shadow: rgba(22, 163, 74, 0.22); --glow-shadow-strong: rgba(34, 197, 94, 0.32);
+}
+html[data-theme="hulk"] .resource-card.pastel-peach {
+    background: linear-gradient(145deg, #ede9fe 0%, #ddd6fe 55%, #c4b5fd 100%);
+    --glow-a: #7c3aed; --glow-b: #6d28d9;
+    --glow-shadow: rgba(124, 58, 237, 0.2); --glow-shadow-strong: rgba(109, 40, 217, 0.3);
+}
+html[data-theme="hulk"] .resource-card.pastel-lavender {
+    background: linear-gradient(145deg, #ecfccb 0%, #d9f99d 55%, #bef264 100%);
+    --glow-a: #65a30d; --glow-b: #16a34a;
+    --glow-shadow: rgba(101, 163, 13, 0.2); --glow-shadow-strong: rgba(22, 163, 74, 0.3);
+}
+html[data-theme="hulk"] .resource-card.pastel-mint {
+    background: linear-gradient(145deg, #d1fae5 0%, #a7f3d0 55%, #6ee7b7 100%);
+    --glow-a: #059669; --glow-b: #10b981;
+    --glow-shadow: rgba(5, 150, 105, 0.2); --glow-shadow-strong: rgba(16, 185, 129, 0.3);
+}
+html[data-theme="hulk"] .resource-card.pastel-sky {
+    background: linear-gradient(145deg, #f3e8ff 0%, #e9d5ff 55%, #d8b4fe 100%);
+    --glow-a: #9333ea; --glow-b: #7c3aed;
+    --glow-shadow: rgba(147, 51, 234, 0.18); --glow-shadow-strong: rgba(124, 58, 237, 0.28);
+}
+html[data-theme="hulk"] .resource-card.pastel-butter {
+    background: linear-gradient(145deg, #e2e8f0 0%, #cbd5e1 55%, #a7f3d0 100%);
+    --glow-a: #15803d; --glow-b: #6d28d9;
+    --glow-shadow: rgba(21, 128, 61, 0.18); --glow-shadow-strong: rgba(109, 40, 217, 0.26);
+}
+
+html[data-theme="hulk"] .card-cat-icon { color: #15803d; background: rgba(255, 255, 255, 0.94); }
+html[data-theme="hulk"] .card-pill { background: rgba(255, 255, 255, 0.94); color: #14261c; }
+html[data-theme="hulk"] .card-title { color: #14261c; }
+html[data-theme="hulk"] .card-meta { color: rgba(20, 38, 28, 0.65); }
+
+html[data-theme="hulk"] .home-notifications-dropdown {
+    background: linear-gradient(180deg, #f6fef8 0%, #f5f3ff 100%);
+    border: 1.5px solid #bbf7d0;
+    box-shadow: 0 6px 20px rgba(21, 128, 61, 0.08);
+}
+html[data-theme="hulk"] .notif-toggle-icon { background: #dcfce7; color: #15803d; }
+html[data-theme="hulk"] .notif-count-badge { background: #6d28d9; color: #fff; }
+html[data-theme="hulk"] .notif-dropdown-panel { background: #fbfffc; border-top-color: #bbf7d0; }
+html[data-theme="hulk"] .notif-view-all { background: linear-gradient(135deg, #15803d 0%, #6d28d9 100%); color: #fff; }
+
+html[data-theme="hulk"] .tt-hero {
+    background: linear-gradient(135deg, #dcfce7 0%, #ede9fe 100%);
+    border: 1px solid rgba(255, 255, 255, 0.92);
+}
+html[data-theme="hulk"] .tt-badge-accent,
+html[data-theme="hulk"] .step-pill.active,
+html[data-theme="hulk"] .step-number,
+html[data-theme="hulk"] .tt-change-btn,
+html[data-theme="hulk"] .document-action,
+html[data-theme="hulk"] .notifications-refresh,
+html[data-theme="hulk"] .form-button {
+    background: linear-gradient(135deg, #15803d 0%, #166534 100%);
+    color: #fff;
+}
+html[data-theme="hulk"] .site-footer { border-top-color: rgba(21, 128, 61, 0.12); background: rgba(242, 252, 245, 0.5); }
+
+#theme-ambient-layer.ambient-hulk { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+#theme-ambient-layer.ambient-hulk .ambient-item {
+    position: absolute; opacity: 0.62; filter: drop-shadow(0 8px 16px rgba(21, 128, 61, 0.12)); will-change: transform;
+}
+@keyframes hk-spin { to { transform: rotate(360deg); } }
+@keyframes hk-pulse { 0%, 100% { transform: scale(1) translate3d(0, 0, 0); } 50% { transform: scale(1.06) translate3d(0, -8px, 0); } }
+
+#theme-ambient-layer.ambient-hulk .hk-gamma { top: 9%; right: 3%; width: 74px; animation: hk-spin 24s linear infinite; }
+#theme-ambient-layer.ambient-hulk .hk-hex-l { top: 11%; left: 2.5%; width: 68px; animation: hk-pulse 11s ease-in-out infinite; }
+#theme-ambient-layer.ambient-hulk .hk-molecule { bottom: 19%; left: 2%; width: 76px; animation: hk-pulse 13s ease-in-out infinite; }
+#theme-ambient-layer.ambient-hulk .hk-gamma-sm { bottom: 18%; right: 2.5%; width: 62px; opacity: 0.5; animation: hk-spin 28s linear infinite reverse; }
+
+@media (max-width: 768px) {
+    #theme-ambient-layer.ambient-hulk .ambient-item { opacity: 0.28; }
+    #theme-ambient-layer.ambient-hulk .hk-gamma { width: 52px; top: 8%; right: -6px; }
+    #theme-ambient-layer.ambient-hulk .hk-hex-l { width: 46px; top: 8%; left: -6px; }
+    #theme-ambient-layer.ambient-hulk .hk-molecule { width: 52px; bottom: 14%; left: -6px; }
+    #theme-ambient-layer.ambient-hulk .hk-gamma-sm { width: 44px; bottom: 14%; right: -6px; }
+}
+@media (prefers-reduced-motion: reduce) { #theme-ambient-layer.ambient-hulk .ambient-item { animation: none; } }
