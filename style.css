@@ -78,16 +78,19 @@ img {
     border: 0;
 }
 
-/* ==================== TOP NAVIGATION (COMPACT) ==================== */
+/* ==================== TOP NAVIGATION (APPLE GLASS) ==================== */
 .site-nav {
     position: sticky;
     top: 0;
     z-index: 40;
     height: var(--nav-height);
-    background: rgba(250, 248, 245, 0.9);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    border-bottom: 1px solid var(--line);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.72) 0%, rgba(250, 248, 245, 0.54) 100%);
+    backdrop-filter: blur(28px) saturate(190%);
+    -webkit-backdrop-filter: blur(28px) saturate(190%);
+    border-bottom: 0.5px solid rgba(23, 22, 26, 0.08);
+    box-shadow:
+        inset 0 -1px 0 rgba(255, 255, 255, 0.55),
+        0 4px 20px rgba(23, 22, 26, 0.04);
 }
 
 .nav-inner {
@@ -120,6 +123,7 @@ img {
     background: var(--ink);
     color: #fff;
     font-size: 12px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 2px 6px rgba(23, 22, 26, 0.18);
 }
 
 .brand-text span {
@@ -140,18 +144,19 @@ img {
     font-size: 12.5px;
     font-weight: 600;
     color: var(--muted);
-    transition: color 0.16s ease, background 0.16s ease;
+    transition: color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
     white-space: nowrap;
 }
 
 .nav-links a:hover {
     color: var(--ink);
-    background: var(--surface-warm);
+    background: rgba(255, 255, 255, 0.65);
 }
 
 .nav-links a.active {
     color: #fff;
-    background: var(--ink);
+    background: rgba(23, 22, 26, 0.9);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 2px 8px rgba(23, 22, 26, 0.16);
 }
 
 .menu-toggle {
@@ -159,27 +164,43 @@ img {
     margin-left: auto;
     width: 34px;
     height: 34px;
-    border: 1px solid var(--line-strong);
-    border-radius: 10px;
-    background: var(--surface);
+    border: 0.5px solid rgba(255, 255, 255, 0.78);
+    border-radius: 11px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.76) 0%, rgba(255, 255, 255, 0.48) 100%);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.95),
+        0 0 0 0.5px rgba(23, 22, 26, 0.08),
+        0 2px 8px rgba(23, 22, 26, 0.07);
     color: var(--ink);
     font-size: 14px;
     cursor: pointer;
     align-items: center;
     justify-content: center;
+    transition: transform 0.14s ease, background 0.16s ease;
+}
+
+.menu-toggle:active {
+    transform: scale(0.94);
 }
 
 .mobile-menu {
     display: none;
     position: fixed;
-    inset: calc(var(--nav-height) + 6px) 16px auto 16px;
+    inset: calc(var(--nav-height) + 8px) 16px auto 16px;
     z-index: 45;
     padding: 10px;
-    border-radius: 18px;
-    background: rgba(255, 255, 255, 0.98);
-    backdrop-filter: blur(18px);
-    border: 1px solid var(--line);
-    box-shadow: var(--shadow-float);
+    border-radius: 22px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.76) 0%, rgba(255, 255, 255, 0.58) 100%);
+    backdrop-filter: blur(32px) saturate(200%);
+    -webkit-backdrop-filter: blur(32px) saturate(200%);
+    border: 0.5px solid rgba(255, 255, 255, 0.8);
+    box-shadow:
+        inset 0 1px 0.5px rgba(255, 255, 255, 0.95),
+        inset 0 -1px 0.5px rgba(255, 255, 255, 0.35),
+        0 0 0 0.5px rgba(23, 22, 26, 0.07),
+        0 16px 38px rgba(23, 22, 26, 0.14);
 }
 
 .mobile-menu.open {
@@ -197,12 +218,18 @@ img {
     align-items: center;
     gap: 8px;
     padding: 10px 12px;
-    border-radius: 12px;
-    background: var(--surface-soft);
+    border-radius: 13px;
+    background: rgba(255, 255, 255, 0.52);
+    border: 0.5px solid rgba(255, 255, 255, 0.65);
     font-size: 12.5px;
     font-weight: 600;
     color: var(--ink);
     min-height: 40px;
+    transition: background 0.14s ease;
+}
+
+.mobile-menu a:hover {
+    background: rgba(255, 255, 255, 0.82);
 }
 
 .mobile-menu a i {
@@ -213,15 +240,17 @@ img {
 }
 
 .mobile-menu a.active {
-    background: var(--ink);
+    background: rgba(23, 22, 26, 0.9);
+    border-color: transparent;
     color: #fff;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 3px 10px rgba(23, 22, 26, 0.16);
 }
 
 .mobile-menu a.active i {
     color: #fff;
 }
 
-/* ==================== FLOATING MOBILE BOTTOM NAV ==================== */
+/* ==================== FLOATING MOBILE BOTTOM NAV (APPLE GLASS) ==================== */
 .bottom-nav {
     display: none;
 }
@@ -252,11 +281,20 @@ img {
         height: var(--bottom-nav-height);
         padding: 5px;
         border-radius: 999px;
-        background: rgba(255, 255, 255, 0.94);
-        backdrop-filter: blur(20px);
-        -webkit-backdrop-filter: blur(20px);
-        border: 1px solid var(--line);
-        box-shadow: var(--shadow-float);
+        background: linear-gradient(
+            180deg,
+            rgba(255, 255, 255, 0.68) 0%,
+            rgba(255, 255, 255, 0.42) 100%
+        );
+        backdrop-filter: blur(34px) saturate(210%);
+        -webkit-backdrop-filter: blur(34px) saturate(210%);
+        border: 0.5px solid rgba(255, 255, 255, 0.85);
+        box-shadow:
+            inset 0 1.25px 0.75px rgba(255, 255, 255, 0.96),
+            inset 0 -1px 0.75px rgba(255, 255, 255, 0.32),
+            0 0 0 0.5px rgba(23, 22, 26, 0.08),
+            0 12px 32px rgba(23, 22, 26, 0.14),
+            0 2px 8px rgba(23, 22, 26, 0.06);
     }
 
     .bottom-nav-item {
@@ -267,10 +305,14 @@ img {
         gap: 2px;
         height: 44px;
         border-radius: 999px;
-        color: var(--muted);
+        color: rgba(23, 22, 26, 0.64);
         font-size: 9.5px;
         font-weight: 600;
-        transition: color 0.16s ease, background 0.16s ease;
+        transition: color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease, transform 0.12s ease;
+    }
+
+    .bottom-nav-item:active {
+        transform: scale(0.94);
     }
 
     .bottom-nav-item i {
@@ -278,9 +320,12 @@ img {
     }
 
     .bottom-nav-item.active {
-        background: var(--ink);
+        background: linear-gradient(180deg, rgba(36, 35, 42, 0.92) 0%, rgba(16, 15, 19, 0.94) 100%);
         color: #fff;
         font-weight: 600;
+        box-shadow:
+            inset 0 1px 0 rgba(255, 255, 255, 0.24),
+            0 4px 12px rgba(23, 22, 26, 0.26);
     }
 }
 
@@ -1837,17 +1882,21 @@ button.step-pill.done {
     gap: 7px;
     height: 38px;
     padding: 0 14px;
-    border: 1px solid rgba(255, 255, 255, 0.16);
+    border: 0.5px solid rgba(255, 255, 255, 0.85);
     border-radius: 999px;
-    background: rgba(23, 22, 26, 0.92);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    color: #ffffff;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.46) 100%);
+    backdrop-filter: blur(28px) saturate(200%);
+    -webkit-backdrop-filter: blur(28px) saturate(200%);
+    color: var(--ink);
     font-size: 12px;
-    font-weight: 600;
+    font-weight: 700;
     letter-spacing: 0.1px;
     cursor: pointer;
-    box-shadow: 0 8px 22px rgba(23, 22, 26, 0.24);
+    box-shadow:
+        inset 0 1.25px 0.75px rgba(255, 255, 255, 0.96),
+        inset 0 -1px 0.75px rgba(255, 255, 255, 0.3),
+        0 0 0 0.5px rgba(23, 22, 26, 0.08),
+        0 10px 26px rgba(23, 22, 26, 0.13);
     opacity: 0;
     transform: translateY(12px) scale(0.94);
     pointer-events: none;
@@ -1865,7 +1914,7 @@ button.step-pill.done {
 }
 
 .floating-back-btn:hover {
-    background: var(--ink);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.86) 0%, rgba(255, 255, 255, 0.64) 100%);
 }
 
 .floating-back-btn:active {
