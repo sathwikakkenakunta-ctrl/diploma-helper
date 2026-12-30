@@ -228,7 +228,7 @@ img {
 
 @media (max-width: 768px) {
     body {
-        padding-bottom: calc(var(--bottom-nav-height) + env(safe-area-inset-bottom, 0px) + 22px);
+        padding-bottom: calc(var(--bottom-nav-height) + env(safe-area-inset-bottom, 0px) + 12px);
     }
 
     .nav-links {
@@ -241,22 +241,19 @@ img {
 
     .bottom-nav {
         position: fixed;
-        left: 16px;
-        right: 16px;
-        bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+        left: 0;
+        right: 0;
+        bottom: 0;
         z-index: 50;
         display: grid;
         grid-template-columns: repeat(5, minmax(0, 1fr));
         align-items: center;
-        gap: 2px;
-        height: var(--bottom-nav-height);
-        padding: 5px;
-        border-radius: 999px;
-        background: rgba(255, 255, 255, 0.94);
-        backdrop-filter: blur(20px);
-        -webkit-backdrop-filter: blur(20px);
-        border: 1px solid var(--line);
-        box-shadow: var(--shadow-float);
+        height: calc(var(--bottom-nav-height) + env(safe-area-inset-bottom, 0px));
+        padding: 4px 6px env(safe-area-inset-bottom, 0px);
+        background: rgba(250, 248, 245, 0.96);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        border-top: 1px solid var(--line-strong);
     }
 
     .bottom-nav-item {
@@ -278,9 +275,9 @@ img {
     }
 
     .bottom-nav-item.active {
-        background: var(--ink);
-        color: #fff;
-        font-weight: 600;
+        background: var(--surface-warm);
+        color: var(--ink);
+        font-weight: 700;
     }
 }
 
@@ -1581,10 +1578,26 @@ button.step-pill.done {
     }
 
     .tt-simple-time {
-        display: flex;
+        display: inline-flex;
         align-items: center;
-        justify-content: space-between;
-        padding: 6px 10px;
+        gap: 7px;
+        width: fit-content;
+        max-width: 100%;
+        padding: 4px 10px;
+        border-radius: 999px;
+        text-align: left;
+    }
+
+    .tt-simple-time small {
+        margin: 0;
+        padding-right: 7px;
+        border-right: 1px solid currentColor;
+        opacity: 0.85;
+    }
+
+    .tt-simple-time strong {
+        font-size: 11px;
+        line-height: 1;
     }
 
     .tt-selected-card {
