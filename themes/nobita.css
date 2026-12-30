@@ -1,0 +1,387 @@
+/* =====================================================================
+   NOBITA THEME (data-theme="nobita")
+   Sunlit buttercream, Doraemon sky blue & playful study-desk polish
+   Strictly additive & zero layout shift — Classic default stays untouched
+   ===================================================================== */
+
+/* Smooth theme transitions */
+html[data-theme="nobita"],
+html[data-theme="nobita"] body,
+html[data-theme="nobita"] .site-nav,
+html[data-theme="nobita"] .bottom-nav,
+html[data-theme="nobita"] .mobile-menu,
+html[data-theme="nobita"] .hero-pill,
+html[data-theme="nobita"] .resource-card,
+html[data-theme="nobita"] .card-cat-icon,
+html[data-theme="nobita"] .card-pill,
+html[data-theme="nobita"] .home-notifications-dropdown,
+html[data-theme="nobita"] .notif-toggle-icon,
+html[data-theme="nobita"] .notif-count-badge,
+html[data-theme="nobita"] .notif-view-all,
+html[data-theme="nobita"] .site-footer {
+    transition: background 0.35s ease, background-color 0.35s ease, color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+/* Stacking context so ambient SVGs stay behind content */
+html[data-theme="nobita"] main,
+html[data-theme="nobita"] .site-footer {
+    position: relative;
+    z-index: 1;
+}
+
+/* Canvas: sunlit buttercream to sky blue */
+html[data-theme="nobita"] {
+    --nb-blue: #2563eb;
+    --nb-blue-deep: #1d4ed8;
+    --nb-sky: #0ea5e9;
+    --nb-yellow: #facc15;
+    --nb-amber: #f59e0b;
+    --nb-coral: #ef4444;
+    --nb-ink: #1e293b;
+    --nb-muted: #475569;
+}
+
+html[data-theme="nobita"] body {
+    background: linear-gradient(165deg, #fffdf2 0%, #f8fbff 52%, #f2f8ff 100%);
+    background-attachment: fixed;
+    color: var(--nb-ink);
+}
+
+/* Header: crisp sunlit frosted glass */
+html[data-theme="nobita"] .site-nav {
+    background: linear-gradient(180deg, rgba(255, 253, 242, 0.8) 0%, rgba(242, 248, 255, 0.62) 100%);
+    border-bottom-color: rgba(37, 99, 235, 0.14);
+    box-shadow:
+        inset 0 -1px 0 rgba(255, 255, 255, 0.72),
+        0 4px 18px rgba(37, 99, 235, 0.06);
+}
+
+html[data-theme="nobita"] .brand-mark {
+    background: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 3px 10px rgba(37, 99, 235, 0.28);
+}
+
+html[data-theme="nobita"] .brand-text span {
+    color: #2563eb;
+}
+
+html[data-theme="nobita"] .nav-links a.active,
+html[data-theme="nobita"] .mobile-menu a.active {
+    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+    color: #ffffff;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 3px 10px rgba(37, 99, 235, 0.26);
+}
+
+html[data-theme="nobita"] .nav-links a:hover {
+    background: rgba(250, 204, 21, 0.2);
+    color: #1e3a8a;
+}
+
+/* Floating round bottom nav */
+html[data-theme="nobita"] .bottom-nav {
+    background: linear-gradient(180deg, rgba(255, 253, 242, 0.78) 0%, rgba(239, 246, 255, 0.54) 100%);
+    border-color: rgba(255, 255, 255, 0.9);
+    box-shadow:
+        inset 0 1.25px 0.75px rgba(255, 255, 255, 0.98),
+        inset 0 -1px 0.75px rgba(37, 99, 235, 0.08),
+        0 0 0 0.5px rgba(37, 99, 235, 0.14),
+        0 12px 30px rgba(37, 99, 235, 0.15);
+}
+
+html[data-theme="nobita"] .bottom-nav-item.active {
+    background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%);
+    color: #ffffff;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.32),
+        0 4px 12px rgba(37, 99, 235, 0.32);
+}
+
+/* Hero Typography & CTA Pill (Jan 2027 Timetable) */
+html[data-theme="nobita"] .hero-kicker {
+    color: #2563eb;
+}
+
+html[data-theme="nobita"] .home-hero h1 {
+    color: #0f172a;
+}
+
+html[data-theme="nobita"] .hero-pill.active,
+html[data-theme="nobita"] .hero-pill:hover {
+    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+    color: #ffffff;
+    border: 1.5px solid #facc15;
+    box-shadow:
+        0 6px 18px rgba(37, 99, 235, 0.24),
+        inset 0 1px 0 rgba(255, 255, 255, 0.32);
+}
+
+html[data-theme="nobita"] .hero-pill.active i {
+    color: #fef08a;
+}
+
+/* Section heading */
+html[data-theme="nobita"] .section-heading h2 {
+    color: #0f172a;
+}
+
+html[data-theme="nobita"] .section-heading p {
+    color: #3b82f6;
+}
+
+/* 6 Bento Resource Cards — Harmonized cartoon-inspired modern gradients */
+html[data-theme="nobita"] .resource-card {
+    border: 1px solid rgba(255, 255, 255, 0.92);
+    color: #172033;
+}
+
+/* 1. Sunflower Yellow — Papers */
+html[data-theme="nobita"] .resource-card.pastel-blush {
+    background: linear-gradient(145deg, #fef08a 0%, #fde047 55%, #facc15 100%);
+    --glow-a: #facc15;
+    --glow-b: #f59e0b;
+    --glow-shadow: rgba(250, 204, 21, 0.24);
+    --glow-shadow-strong: rgba(245, 158, 11, 0.36);
+}
+html[data-theme="nobita"] .resource-card.pastel-blush:hover {
+    box-shadow: 0 10px 24px -6px rgba(234, 179, 8, 0.42);
+}
+
+/* 2. Sky Blue — Curriculums */
+html[data-theme="nobita"] .resource-card.pastel-peach {
+    background: linear-gradient(145deg, #e0f2fe 0%, #bae6fd 55%, #7dd3fc 100%);
+    --glow-a: #38bdf8;
+    --glow-b: #2563eb;
+    --glow-shadow: rgba(56, 189, 248, 0.24);
+    --glow-shadow-strong: rgba(37, 99, 235, 0.34);
+}
+html[data-theme="nobita"] .resource-card.pastel-peach:hover {
+    box-shadow: 0 10px 24px -6px rgba(14, 165, 233, 0.38);
+}
+
+/* 3. Schoolbag Periwinkle — Exam Timetables */
+html[data-theme="nobita"] .resource-card.pastel-lavender {
+    background: linear-gradient(145deg, #e0e7ff 0%, #c7d2fe 55%, #a5b4fc 100%);
+    --glow-a: #6366f1;
+    --glow-b: #2563eb;
+    --glow-shadow: rgba(99, 102, 241, 0.24);
+    --glow-shadow-strong: rgba(37, 99, 235, 0.36);
+}
+html[data-theme="nobita"] .resource-card.pastel-lavender:hover {
+    box-shadow: 0 10px 24px -6px rgba(79, 70, 229, 0.36);
+}
+
+/* 4. Park Mint Green — Study Planner */
+html[data-theme="nobita"] .resource-card.pastel-mint {
+    background: linear-gradient(145deg, #dcfce7 0%, #bbf7d0 55%, #86efac 100%);
+    --glow-a: #22c55e;
+    --glow-b: #10b981;
+    --glow-shadow: rgba(34, 197, 94, 0.22);
+    --glow-shadow-strong: rgba(16, 185, 129, 0.34);
+}
+html[data-theme="nobita"] .resource-card.pastel-mint:hover {
+    box-shadow: 0 10px 24px -6px rgba(22, 163, 74, 0.34);
+}
+
+/* 5. Warm Sunset Orange — Model Papers */
+html[data-theme="nobita"] .resource-card.pastel-sky {
+    background: linear-gradient(145deg, #ffedd5 0%, #fed7aa 55%, #fdba74 100%);
+    --glow-a: #fb923c;
+    --glow-b: #f97316;
+    --glow-shadow: rgba(251, 146, 60, 0.24);
+    --glow-shadow-strong: rgba(249, 115, 22, 0.36);
+}
+html[data-theme="nobita"] .resource-card.pastel-sky:hover {
+    box-shadow: 0 10px 24px -6px rgba(234, 88, 12, 0.36);
+}
+
+/* 6. Bell-Collar Coral — Guess Papers */
+html[data-theme="nobita"] .resource-card.pastel-butter {
+    background: linear-gradient(145deg, #ffe4e6 0%, #fecdd3 55%, #fda4af 100%);
+    --glow-a: #fb7185;
+    --glow-b: #ef4444;
+    --glow-shadow: rgba(251, 113, 133, 0.24);
+    --glow-shadow-strong: rgba(239, 68, 68, 0.34);
+}
+html[data-theme="nobita"] .resource-card.pastel-butter:hover {
+    box-shadow: 0 10px 24px -6px rgba(225, 29, 72, 0.32);
+}
+
+html[data-theme="nobita"] .card-cat-icon {
+    background: rgba(255, 255, 255, 0.94);
+    color: #1d4ed8;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+}
+
+html[data-theme="nobita"] .card-cat-text {
+    color: rgba(15, 23, 42, 0.78);
+}
+
+html[data-theme="nobita"] .card-pill {
+    background: rgba(255, 255, 255, 0.94);
+    color: #0f172a;
+    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
+}
+
+html[data-theme="nobita"] .card-title {
+    color: #0f172a;
+}
+
+html[data-theme="nobita"] .card-meta {
+    color: rgba(15, 23, 42, 0.65);
+}
+
+/* Notifications Bar — Warm cream with soft yellow border & red bell-accent badge */
+html[data-theme="nobita"] .home-notifications-dropdown {
+    background: linear-gradient(180deg, #fffdf4 0%, #fffbeb 100%);
+    border: 1.5px solid #fde68a;
+    box-shadow: 0 6px 20px rgba(245, 158, 11, 0.1);
+}
+
+html[data-theme="nobita"] .notif-toggle-icon {
+    background: #fef3c7;
+    color: #dc2626;
+}
+
+html[data-theme="nobita"] .notif-count-badge {
+    background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+    color: #ffffff;
+    box-shadow: 0 2px 6px rgba(220, 38, 38, 0.28);
+}
+
+html[data-theme="nobita"] .notif-dropdown-panel {
+    background: #fffefb;
+    border-top-color: #fde68a;
+}
+
+html[data-theme="nobita"] .home-notification-item {
+    background: #f8fafc;
+    border: 1px solid rgba(37, 99, 235, 0.08);
+}
+
+html[data-theme="nobita"] .home-notification-item:hover {
+    background: #eff6ff;
+}
+
+html[data-theme="nobita"] .notif-view-all {
+    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+    color: #ffffff;
+}
+
+/* Subpages harmony (Timetables, Curriculum, Papers, Notices) */
+html[data-theme="nobita"] .tt-hero {
+    background: linear-gradient(135deg, #dbeafe 0%, #fef9c3 100%);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+}
+
+html[data-theme="nobita"] .tt-badge-accent,
+html[data-theme="nobita"] .step-pill.active,
+html[data-theme="nobita"] .step-number,
+html[data-theme="nobita"] .tt-change-btn,
+html[data-theme="nobita"] .document-action,
+html[data-theme="nobita"] .notifications-refresh,
+html[data-theme="nobita"] .form-button {
+    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+    color: #ffffff;
+}
+
+html[data-theme="nobita"] .site-footer {
+    border-top-color: rgba(37, 99, 235, 0.12);
+    background: rgba(255, 253, 242, 0.55);
+}
+
+html[data-theme="nobita"] .footer-inner small {
+    color: #475569;
+}
+
+/* Ambient Nobita SVG Float Layer */
+#theme-ambient-layer.ambient-nobita {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+#theme-ambient-layer.ambient-nobita .ambient-item {
+    position: absolute;
+    opacity: 0.72;
+    filter: drop-shadow(0 8px 16px rgba(37, 99, 235, 0.12));
+    will-change: transform;
+}
+
+@keyframes nb-float-a {
+    0%, 100% { transform: translate3d(0, 0, 0) rotate(-4deg); }
+    50% { transform: translate3d(6px, -12px, 0) rotate(3deg); }
+}
+
+@keyframes nb-float-b {
+    0%, 100% { transform: translate3d(0, 0, 0) rotate(5deg); }
+    50% { transform: translate3d(-8px, -10px, 0) rotate(-4deg); }
+}
+
+@keyframes nb-drift {
+    0%, 100% { transform: translate3d(0, 0, 0); }
+    50% { transform: translate3d(14px, -4px, 0); }
+}
+
+#theme-ambient-layer.ambient-nobita .nb-glasses {
+    top: 10%;
+    left: 2.5%;
+    width: 78px;
+    animation: nb-float-a 12s ease-in-out infinite;
+}
+
+#theme-ambient-layer.ambient-nobita .nb-copter {
+    top: 9%;
+    right: 3%;
+    width: 74px;
+    animation: nb-float-b 10.5s ease-in-out infinite;
+}
+
+#theme-ambient-layer.ambient-nobita .nb-bell {
+    bottom: 20%;
+    left: 2%;
+    width: 66px;
+    animation: nb-float-b 14s ease-in-out infinite;
+}
+
+#theme-ambient-layer.ambient-nobita .nb-pencil {
+    bottom: 18%;
+    right: 2.5%;
+    width: 68px;
+    animation: nb-float-a 13s ease-in-out infinite;
+}
+
+#theme-ambient-layer.ambient-nobita .nb-cloud-left {
+    top: 44%;
+    left: 1%;
+    width: 96px;
+    opacity: 0.62;
+    animation: nb-drift 16s ease-in-out infinite;
+}
+
+#theme-ambient-layer.ambient-nobita .nb-cloud-right {
+    top: 52%;
+    right: 1%;
+    width: 88px;
+    opacity: 0.6;
+    animation: nb-drift 15s ease-in-out infinite reverse;
+}
+
+@media (max-width: 768px) {
+    #theme-ambient-layer.ambient-nobita .ambient-item {
+        opacity: 0.36;
+    }
+    #theme-ambient-layer.ambient-nobita .nb-glasses { width: 52px; top: 8%; left: -6px; }
+    #theme-ambient-layer.ambient-nobita .nb-copter { width: 50px; top: 8%; right: -6px; }
+    #theme-ambient-layer.ambient-nobita .nb-bell { width: 46px; bottom: 14%; left: -6px; }
+    #theme-ambient-layer.ambient-nobita .nb-pencil { width: 46px; bottom: 14%; right: -6px; }
+    #theme-ambient-layer.ambient-nobita .nb-cloud-left { width: 64px; top: 42%; left: -12px; }
+    #theme-ambient-layer.ambient-nobita .nb-cloud-right { width: 60px; top: 54%; right: -12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #theme-ambient-layer.ambient-nobita .ambient-item {
+        animation: none;
+    }
+}
