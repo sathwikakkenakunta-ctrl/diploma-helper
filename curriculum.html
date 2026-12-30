@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Curriculums | DiplomaLearn</title>
+    <meta name="description" content="Explore official Telangana SBTET diploma curricula across C-18, C-21, C-24, C-26, and ER2020 regulations.">
+    <meta name="theme-color" content="#4f46e5">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="site-nav" id="site-nav"></header>
+    <nav class="mobile-menu" id="mobile-menu" aria-label="More pages"></nav>
+
+    <main class="container page-main">
+        <a class="back-link" href="index.html"><i class="fa-solid fa-arrow-left"></i> Back to home</a>
+        <div class="page-header">
+            <div class="eyebrow">Curriculum library</div>
+            <h1>Find your <em>curriculum.</em></h1>
+            <p>Choose a regulation and branch to open a curriculum PDF or official SBTET archive.</p>
+        </div>
+        <div id="curriculum-content"></div>
+    </main>
+
+    <footer class="site-footer" id="site-footer"></footer>
+    <nav class="bottom-nav" id="bottom-nav" aria-label="Bottom navigation"></nav>
+
+    <script src="supabase-config.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/common.js"></script>
+    <script src="js/curriculum.js"></script>
+</body>
+</html>

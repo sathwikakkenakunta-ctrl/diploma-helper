@@ -1,0 +1,136 @@
+window.DiplomaLearn = (() => {
+    const NAV_PAGES = [
+        {id: 'home', label: 'Home', href: 'index.html', icon: 'fa-solid fa-house'},
+        {id: 'papers', label: 'Papers', href: 'papers.html', icon: 'fa-regular fa-file-lines'},
+        {id: 'timetables', label: 'Timetables', href: 'timetables.html', icon: 'fa-solid fa-calendar-days'},
+        {id: 'curriculum', label: 'Curriculum', href: 'curriculum.html', icon: 'fa-solid fa-compass-drafting'},
+        {id: 'notifications', label: 'Notices', href: 'notifications.html', icon: 'fa-regular fa-bell'},
+    ];
+
+    const DRAWER_PAGES = [
+        ...NAV_PAGES,
+        {id: 'model-papers', label: 'Model Papers', href: 'model-papers.html', icon: 'fa-solid fa-pen-ruler'},
+        {id: 'guess-papers', label: 'Guess Papers', href: 'guess-papers.html', icon: 'fa-solid fa-book-open'},
+        {id: 'study-planner', label: 'Study Planner', href: 'study-planner.html', icon: 'fa-solid fa-list-check'},
+        {id: 'attendance', label: 'Attendance', href: 'attendance.html', icon: 'fa-solid fa-calendar-check'},
+    ];
+
+    function escapeHtml(value) {
+        return String(value ?? '').replace(/[&<>'"]/g, char => ({
+            '&': '&amp;',
+            '<': '&lt;',
+            '>': '&gt;',
+            "'": '&#39;',
+            '"': '&quot;'
+        }[char]));
+    }
+
+    function normalizeValue(value) {
+        return String(value ?? '').replace(/\s+/g, ' ').trim().toLowerCase();
+    }
+
+    function initChrome(activePage) {
+        const navRoot = document.getElementById('site-nav');
+        if (navRoot) {
+            navRoot.innerHTML = `
+                <div class="nav-inner">
+                    <a class="brand" href="index.html" aria-label="DiplomaLearn home">
+                        <span class="brand-mark"><i class="fa-solid fa-book-open"></i></span>
+                        <span class="brand-text">Diploma<span>Learn</span></span>
+                    </a>
+                    <div class="nav-links" aria-label="Primary navigation">
+                        ${NAV_PAGES.map(p => `<a href="${p.href}" class="${p.id === activePage ? 'active' : ''}">${p.label}</a>`).join('')}
+                        <a href="attendance.html" class="${activePage === 'attendance' ? 'active' : ''}">Attendance</a>
+                    </div>
+                    <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Toggle menu" aria-expanded="false">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                </div>
+            `;
+        }
+
+        const drawer = document.getElementById('mobile-menu');
+        if (drawer) {
+            drawer.innerHTML = `
+                <div class="mobile-menu-grid">
+                    ${DRAWER_PAGES.map(p => `<a href="${p.href}" class="${p.id === activePage ? 'active' : ''}"><i class="${p.icon}"></i><span>${p.label}</span></a>`).join('')}
+                </div>
+            `;
+        }
+
+        const toggle = document.getElementById('menu-toggle');
+        if (toggle && drawer) {
+            toggle.addEventListener('click', () => {
+                const open = drawer.classList.toggle('open');
+                toggle.setAttribute('aria-expanded', String(open));
+                toggle.innerHTML = open ? '<i class="fa-solid fa-xmark"></i>' : '<i class="fa-solid fa-bars"></i>';
+            });
+            document.addEventListener('click', event => {
+                if (drawer.classList.contains('open') && !drawer.contains(event.target) && !toggle.contains(event.target)) {
+                    drawer.classList.remove('open');
+                    toggle.setAttribute('aria-expanded', 'false');
+                    toggle.innerHTML = '<i class="fa-solid fa-bars"></i>';
+                }
+            });
+        }
+
+        const bottomNav = document.getElementById('bottom-nav');
+        if (bottomNav) {
+            bottomNav.innerHTML = NAV_PAGES.map(p => `
+                <a class="bottom-nav-item ${p.id === activePage ? 'active' : ''}" href="${p.href}" ${p.id === activePage ? 'aria-current="page"' : ''}>
+                    <i class="${p.icon}"></i>
+                    <span>${p.label}</span>
+                </a>
+            `).join('');
+        }
+
+        const footer = document.getElementById('site-footer');
+        if (footer) {
+            footer.innerHTML = `
+                <div class="footer-inner">
+                    <a class="brand" href="index.html">
+                        <span class="brand-mark"><i class="fa-solid fa-book-open"></i></span>
+                        <span class="brand-text">Diploma<span>Learn</span></span>
+                    </a>
+                    <small>© ${new Date().getFullYear()} DiplomaLearn · Built for Telangana diploma students.</small>
+                </div>
+            `;
+        }
+    }
+
+    function notificationItems(value) {
+        const rows = Array.isArray(value) ? value : (Array.isArray(value?.items) ? value.items : []);
+        const seen = new Set();
+        return rows.map(row => {
+            const title = String(row.title ?? row.Title ?? '').trim();
+            const date = String(row.date ?? row.NotificationDate ?? '').trim();
+            const url = String(row.url ?? row.Url ?? '').trim();
+            const id = String(row.id ?? row.ID ?? '').trim();
+            return {
+                id,
+                title,
+                date,
+                url,
+                type: String(row.type ?? row.CircularType ?? '').trim(),
+                timestamp: String(row.timestamp ?? row.timeStamp ?? date).trim()
+            };
+        }).filter(item => {
+            if (!item.title || !item.date || !/^https:\/\/(?:www\.)?sbtet\.telangana\.gov\.in\//i.test(item.url)) return false;
+            const key = item.id || `${item.title.toLowerCase()}|${item.url}`;
+            if (seen.has(key)) return false;
+            seen.add(key);
+            return true;
+        }).sort((a, b) => new Date(b.timestamp || b.date) - new Date(a.timestamp || a.date));
+    }
+
+    function formatDate(value) {
+        const date = new Date(value);
+        return Number.isNaN(date.getTime()) ? value : date.toLocaleDateString('en-IN', {
+            day: '2-digit',
+            month: 'short',
+            year: 'numeric'
+        });
+    }
+
+    return {escapeHtml, normalizeValue, initChrome, notificationItems, formatDate};
+})();
