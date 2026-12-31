@@ -42,7 +42,10 @@
       "code": "SC-104",
       "icon": "fa-solid fa-flask",
       "tone": "pastel-mint",
-      "pages": []
+      "pages": [
+        { "label": "Page 1", "src": "assets/important-questions/chemistry/page-1.png" },
+        { "label": "Page 2", "src": "assets/important-questions/chemistry/page-2.png" }
+      ]
     }
   ]
 }
