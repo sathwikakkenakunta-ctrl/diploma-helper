@@ -117,12 +117,6 @@ window.DiplomaLearn = (() => {
                 }
             });
             document.body.appendChild(fab);
-
-            const updateVisibility = () => {
-                fab.classList.toggle('visible', window.scrollY > 60);
-            };
-            window.addEventListener('scroll', updateVisibility, {passive: true});
-            updateVisibility();
         }
     }
 

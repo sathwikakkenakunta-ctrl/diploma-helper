@@ -121,7 +121,7 @@ document.addEventListener('DOMContentLoaded', () => {
             : '<div class="empty-state"><i class="fa-regular fa-file-lines"></i><h3>No matching papers</h3><p>Try a different search term.</p></div>';
 
         browser.innerHTML = `
-            <button class="step-back" id="paper-back" type="button"><i class="fa-solid fa-arrow-left"></i> Branches</button>
+            <button class="step-back" id="paper-back" type="button" hidden><i class="fa-solid fa-arrow-left"></i> Branches</button>
             <div class="paper-step-head">
                 <span class="step-number">02</span>
                 <div>
