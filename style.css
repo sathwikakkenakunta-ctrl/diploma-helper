@@ -1627,18 +1627,25 @@ button.step-pill.done {
     }
 
     .resource-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-columns: 1fr;
         gap: 10px;
     }
 
     .resource-card {
-        min-height: 116px;
-        padding: 12px;
+        min-height: 92px;
+        padding: 13px 15px;
         border-radius: 17px;
     }
 
+    .resource-card[href="papers.html"] { order: 1; }
+    .resource-card[href="guess-papers.html"] { order: 2; }
+    .resource-card[href="curriculum.html"] { order: 3; }
+    .resource-card[href="timetables.html"] { order: 4; }
+    .resource-card[href="study-planner.html"] { order: 5; }
+    .resource-card[href="model-papers.html"] { order: 6; }
+
     .card-top {
-        margin-bottom: 10px;
+        margin-bottom: 8px;
     }
 
     .card-cat-icon {
