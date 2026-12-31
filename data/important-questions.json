@@ -19,7 +19,11 @@
       "code": "SC-102",
       "icon": "fa-solid fa-square-root-variable",
       "tone": "pastel-lavender",
-      "pages": []
+      "pages": [
+        { "label": "Page 1", "src": "assets/important-questions/maths/page-1.png" },
+        { "label": "Page 2", "src": "assets/important-questions/maths/page-2.png" },
+        { "label": "Page 3", "src": "assets/important-questions/maths/page-3.png" }
+      ]
     },
     {
       "id": "physics",
