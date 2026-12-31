@@ -73,9 +73,12 @@ window.DiplomaLearn = (() => {
 
     function startProgressBar() {
         const bar = ensureProgressBar();
-        bar.classList.remove('active');
-        void bar.offsetWidth;
-        bar.classList.add('active');
+        if (bar.classList.contains('active')) {
+            bar.classList.remove('active');
+            requestAnimationFrame(() => bar.classList.add('active'));
+        } else {
+            bar.classList.add('active');
+        }
     }
 
     function bindFastNavigation() {
@@ -103,6 +106,7 @@ window.DiplomaLearn = (() => {
         // Reset progress bar if user returns via bfcache
         window.addEventListener('pageshow', () => {
             document.body.classList.remove('is-navigating');
+            document.body.classList.remove('drawer-open');
             document.getElementById('nav-progress-bar')?.classList.remove('active');
         });
 
@@ -124,50 +128,35 @@ window.DiplomaLearn = (() => {
         if (!bottomNav) return;
         const items = [...bottomNav.querySelectorAll('.bottom-nav-item')];
         const activeIdx = NAV_PAGES.findIndex(p => p.id === activePage);
-        if (activeIdx === -1 || !items[activeIdx]) return;
+        if (activeIdx === -1) return;
+
+        let indicator = bottomNav.querySelector('.nav-slide-indicator');
+        if (!indicator) {
+            indicator = document.createElement('span');
+            indicator.className = 'nav-slide-indicator';
+            indicator.setAttribute('aria-hidden', 'true');
+            bottomNav.prepend(indicator);
+        }
 
         let prevId = null;
         try { prevId = sessionStorage.getItem('dl-prev-tab'); } catch {}
         const prevIdx = NAV_PAGES.findIndex(p => p.id === prevId);
 
-        const moveIndicator = (targetIdx, animate) => {
-            const target = items[targetIdx];
-            if (!target) return;
-            let indicator = bottomNav.querySelector('.nav-slide-indicator');
-            if (!indicator) {
-                indicator = document.createElement('span');
-                indicator.className = 'nav-slide-indicator';
-                indicator.setAttribute('aria-hidden', 'true');
-                bottomNav.prepend(indicator);
-            }
-            const rect = target.getBoundingClientRect();
-            const parentRect = bottomNav.getBoundingClientRect();
-            if (!rect.width) return;
-
-            const x = rect.left - parentRect.left;
-            if (!animate) {
-                indicator.style.transition = 'none';
-                indicator.style.width = `${rect.width}px`;
-                indicator.style.transform = `translate3d(${x}px, 0, 0)`;
-                void indicator.offsetWidth;
+        // Zero-reflow positioning using CSS custom property --nav-idx (no getBoundingClientRect / offsetWidth!)
+        if (prevIdx !== -1 && prevIdx !== activeIdx) {
+            indicator.style.setProperty('--nav-idx', String(prevIdx));
+            requestAnimationFrame(() => {
+                requestAnimationFrame(() => {
+                    indicator.style.setProperty('--nav-idx', String(activeIdx));
+                });
+            });
+        } else {
+            indicator.style.transition = 'none';
+            indicator.style.setProperty('--nav-idx', String(activeIdx));
+            requestAnimationFrame(() => {
                 indicator.style.transition = '';
-            } else {
-                indicator.style.width = `${rect.width}px`;
-                indicator.style.transform = `translate3d(${x}px, 0, 0)`;
-            }
-        };
-
-        // Glide smoothly from previous tab to current tab on arrival
-        requestAnimationFrame(() => {
-            if (prevIdx !== -1 && prevIdx !== activeIdx) {
-                moveIndicator(prevIdx, false);
-                requestAnimationFrame(() => moveIndicator(activeIdx, true));
-            } else {
-                moveIndicator(activeIdx, false);
-            }
-        });
-
-        window.addEventListener('resize', () => moveIndicator(activeIdx, false), {passive: true});
+            });
+        }
 
         // Remember current tab and immediately glide on tap
         items.forEach((item, idx) => {
@@ -176,7 +165,7 @@ window.DiplomaLearn = (() => {
                 if (idx !== activeIdx) {
                     items.forEach(el => el.classList.remove('active'));
                     item.classList.add('active');
-                    moveIndicator(idx, true);
+                    indicator.style.setProperty('--nav-idx', String(idx));
                 }
             });
         });
@@ -214,16 +203,23 @@ window.DiplomaLearn = (() => {
 
         const toggle = document.getElementById('menu-toggle');
         if (toggle && drawer) {
-            toggle.addEventListener('click', () => {
-                const open = drawer.classList.toggle('open');
+            const setDrawerOpen = open => {
+                drawer.classList.toggle('open', open);
+                document.body.classList.toggle('drawer-open', open);
                 toggle.setAttribute('aria-expanded', String(open));
                 toggle.innerHTML = open ? '<i class="fa-solid fa-xmark"></i>' : '<i class="fa-solid fa-bars"></i>';
+            };
+            toggle.addEventListener('click', () => {
+                setDrawerOpen(!drawer.classList.contains('open'));
             });
             document.addEventListener('click', event => {
                 if (drawer.classList.contains('open') && !drawer.contains(event.target) && !toggle.contains(event.target)) {
-                    drawer.classList.remove('open');
-                    toggle.setAttribute('aria-expanded', 'false');
-                    toggle.innerHTML = '<i class="fa-solid fa-bars"></i>';
+                    setDrawerOpen(false);
+                }
+            });
+            document.addEventListener('keydown', event => {
+                if (event.key === 'Escape' && drawer.classList.contains('open')) {
+                    setDrawerOpen(false);
                 }
             });
         }

@@ -265,8 +265,8 @@
                 padding: 0 11px;
                 border-radius: 999px;
                 background: linear-gradient(180deg, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0.48) 100%);
-                backdrop-filter: blur(22px) saturate(190%);
-                -webkit-backdrop-filter: blur(22px) saturate(190%);
+                backdrop-filter: blur(18px) saturate(180%);
+                -webkit-backdrop-filter: blur(18px) saturate(180%);
                 border: 0.5px solid rgba(255, 255, 255, 0.88);
                 box-shadow:
                     inset 0 1px 0.5px rgba(255, 255, 255, 0.96),
@@ -277,7 +277,7 @@
                 font-weight: 600;
                 cursor: pointer;
                 white-space: nowrap;
-                transition: transform 0.14s ease, box-shadow 0.2s ease;
+                transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.16s ease;
             }
 
             .theme-menu-trigger:active {
@@ -287,7 +287,7 @@
             .theme-trigger-chevron {
                 font-size: 9px;
                 opacity: 0.6;
-                transition: transform 0.2s ease;
+                transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
             }
 
             .theme-dropdown.open .theme-trigger-chevron {
@@ -314,23 +314,28 @@
                 overflow-y: auto;
                 padding: 8px;
                 border-radius: 20px;
-                background: linear-gradient(180deg, rgba(255, 255, 255, 0.88) 0%, rgba(255, 255, 255, 0.74) 100%);
-                backdrop-filter: blur(34px) saturate(210%);
-                -webkit-backdrop-filter: blur(34px) saturate(210%);
+                background: linear-gradient(180deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.78) 100%);
+                backdrop-filter: blur(18px) saturate(180%);
+                -webkit-backdrop-filter: blur(18px) saturate(180%);
                 border: 0.5px solid rgba(255, 255, 255, 0.92);
                 box-shadow:
                     inset 0 1px 0.5px rgba(255, 255, 255, 0.98),
                     0 0 0 0.5px rgba(23, 22, 26, 0.08),
                     0 18px 42px rgba(23, 22, 26, 0.18);
                 opacity: 0;
-                transform: translateY(-6px) scale(0.97);
+                visibility: hidden;
+                transform: translate3d(0, -6px, 0) scale(0.97);
+                transform-origin: top right;
+                backface-visibility: hidden;
+                contain: layout style;
                 pointer-events: none;
-                transition: opacity 0.18s ease, transform 0.18s ease;
+                transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.18s ease, visibility 0.18s ease;
             }
 
             .theme-dropdown.open .theme-menu-panel {
                 opacity: 1;
-                transform: translateY(0) scale(1);
+                visibility: visible;
+                transform: translate3d(0, 0, 0) scale(1);
                 pointer-events: auto;
             }
 
