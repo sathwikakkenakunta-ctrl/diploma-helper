@@ -104,7 +104,7 @@ window.DiplomaLearn = (() => {
             fab.innerHTML = '<i class="fa-solid fa-arrow-left"></i><span>Back</span>';
             fab.addEventListener('click', () => {
                 // Step back inside multi-step views first if available
-                const stepBack = document.querySelector('#paper-back, #tt-goto-step2, #curr-step2, #tt-goto-step1, #curr-step1');
+                const stepBack = document.querySelector('#paper-back, #iq-back-subjects, #tt-goto-step2, #curr-step2, #tt-goto-step1, #curr-step1');
                 if (stepBack) {
                     stepBack.click();
                     window.scrollTo({top: 0, behavior: 'smooth'});
