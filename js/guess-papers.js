@@ -150,7 +150,7 @@ document.addEventListener('DOMContentLoaded', () => {
             </div>
             <div class="tt-selected-card">
                 <div>
-                    <span class="tt-branch-code">${escapeHtml(subject.code)}</span>
+                    <span class="tt-branch-code">C-26 · Mid-II · ${escapeHtml(subject.code)}</span>
                     <h2>${escapeHtml(subject.name)}</h2>
                     <p>${subject.pages.length ? `${subject.pages.length} page${subject.pages.length === 1 ? '' : 's'} · Tap any page to view fullscreen` : 'Important question papers will be added soon.'}</p>
                 </div>
